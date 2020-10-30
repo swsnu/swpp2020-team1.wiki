@@ -237,8 +237,32 @@ Detailed implementation plan is shown below. Estimated difficulty is represented
 | Page | Feature                      |  Difficulty  |  Time(Hour) |      Sprint    |
 |------|------------------------------|--------------|-------------|----------------|
 | SignUp | Sign up                      |  ★  |  3 |     3  |
-| SignUp | Sign up                      |  ★  |  3 |     3  |
-| SignUp | Sign up                      |  ★  |  3 |     3  |
+| SignIn | Sign up                      |  ★  |  3 |     3  |
+| FindPassword | Find password                    |  ★  |  3 |     3  |
+| ItemConfirm | Manually add item                    |  ★  |  5 |     3  |
+| AddItem | Connect camera                    |  ★★|  10 |     3  |
+|  | Recognize barcode                   |  ★★  |  10 |     3  |
+| | Recognize expiration date                 |  ★★★  |  15 |     3  |
+|  | Recognize food type                    |  ★★★  |  20 |     5  |
+| Main(ItemContainer) | Display added items    |  ★★  |  10 |     3  |
+|  | Modify quantity of an item      |  ★★  |  5 |    3  |
+| Main | Change container of an item |  ★★  |  5 |     3  |
+|  | Drag and drop items to the basket  |  ★★★  |  10 |     4  |
+| Preference | Select preferences   |  ★  |  3 |     4  |
+|  Recipe Recommendation | Get search result from user inputs |  ★★★  |  15 |   4  |
+|  | Display search result                    |  ★★ |  10 |     4  |
+|  | Recommend popular recipes for empty search result case   |  ★★  |  5 |     4  |
+| RecipeDetail | Display recipe detail      |  ★★  |  10 |     4  |
+|  | Add/Show comments  |  ★  |  5 |     4  |
+| Community | Show article list            |  ★  |  5 |     5  |
+| Article | Show article details              |  ★ |  5 |     5  |
+|  | Add/Show comments              |  ★  |  5 |     5  |
+| ArticleCreate | Create article           |  ★  |  3 |     5  |
+| ArticleEdit | Edit article            |  ★  |  3 |     5  |
+| Notification | Generate notification        |  ★★  |  10 |     4  |
+| | Display notification         |  ★★  |  5 |     4  |
+| Common | CSS         |  ★  |  20 |     All  |
+| | Sign Out         |  ★  |  3 |     4  |
 
 ## **Testing Plan**<br />
 All tests will be conducted automatically with the testing frameworks specified below. This strategy will ensure more robust and safer codes along the entire project sprints.
