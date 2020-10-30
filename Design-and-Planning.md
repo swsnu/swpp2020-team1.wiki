@@ -5,15 +5,16 @@ Rev. 1.0. `10/31/2020`
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
 
 ## **System Architecture**<br />
-<<@IMAGE>>
+![System Architecture](https://github.com/swsnu/swpp2020-team1/blob/master/image/System%20Architecture.png)
 
 ## **Model**<br />  
 Entity-Relationship diagram (E-R Diagram) of our model design is as follows:
-<<@IMAGE>>
+![ER Diagram](https://github.com/swsnu/swpp2020-team1/blob/master/image/ER%20Diagram.png)
+
 Rectangle stands for the entity set, and rhombus stands for the relationship set. Numbers stands for cardinalities between two entities, and (n, m) notation means minimum value is n and maximum value is m. Each entity contains its attributes, and the underlined attribute is a primary key for each entity.  
 
 Relational schema diagram based on the E-R Diagram above is as follows:  
-<<@IMAGE>>  
+![Relational schema diagram](https://github.com/swsnu/swpp2020-team1/blob/master/image/Relational%20Schema%20Diagram.png)
 
 Rectangle stands for the relational schema, and the attributes and core methods are written in each relational schema. Underlined attribute represents primary key, bold attribute represents foreign key, and arrows represent foreign key constraints.  
 
@@ -59,6 +60,7 @@ The description of each model is as follows:
 ## **View**<br />
 User interface for our view design is as follows:
 <<@IMAGE>>
+
 The functionality and requirement for each page are as follows:
 1. SignUp Page ('/signup')
 - New user signs up with [email, password, nickname] as inputs
@@ -128,7 +130,7 @@ The functionality and requirement for each page are as follows:
 
 ## **Controller**<br />
 Controller design between views and models are as follows:
-<<@IMAGE>>
+![Controller design](https://github.com/swsnu/swpp2020-team1/blob/master/image/Controller%20Design.png)
 
 ## **Frontend Components**<br />
 Tables below are the frontend components. The attributes and the methods of each component are listed in each box.
@@ -209,7 +211,8 @@ Relations between components listed above are as follows:
 In the backend design, we use models which have been discussed in the MVC architecture sections.
 Detailed specifications of RESTful APIs are as following:
 
-<<@IMAGE>>
+![Backend API](https://github.com/swsnu/swpp2020-team1/blob/master/image/Backend%20API.png | width=100)
+<img src="https://github.com/swsnu/swpp2020-team1/blob/master/image/Backend%20API.png" width="900" />
 
 * User: {email: string, password: string, nickname: string}
 * Item: {user_id: integer, barcode_num: integer, name: string, category_id: integer}
