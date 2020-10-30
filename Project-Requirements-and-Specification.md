@@ -1,14 +1,11 @@
 ## Project Abstract<br />
-**Foodify** is an all-in-one refrigerator management service, tracking the ingredients users have and sending notifications such as expiration dates. 
-**Foodify** recommends recipes based on the user's ingredients and preferences. The recipes contain video that users can follow easily, detailed description about the recipe, and comments from other users such as additional cooking tips. The users can also share their own homemade recipes or any other contents through our community.
-Our target customers are anyone who has a refrigerator, from cooking newbies to manias.
-
+**Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Anyone who has a refrigerator, from cooking newbies to manias, can join our community. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
 
 ## **Customer**<br />
 
 * **General Customer**
 
-  * Anyone who owns a refrigerator
+  * Anyone who wants to manage the ingredients they own.
   
 * **Specific Customer**
   * People who often fail to remember what's in their fridge and throw away lots of ingredients after expiration date
