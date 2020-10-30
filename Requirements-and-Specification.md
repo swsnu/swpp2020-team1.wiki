@@ -918,7 +918,7 @@ AND the selected item "tomato" is highlighted.
 ```
 
 ## User Interface Requirements
-![UI Specification](https://github.com/swsnu/swpp2020-team1/blob/master/UI%20Specification_Team%201.png)
+![UI Specification](https://github.com/swsnu/swpp2020-team1/blob/master/image/UI%20Specification.png)
 > For further information, please check the figma link: https://www.figma.com/file/nHGIzFuzR48pIXG319arD5/Foodify?node-id=0%3A1
 
 
