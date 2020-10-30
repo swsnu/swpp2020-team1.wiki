@@ -1,5 +1,9 @@
+# Requirements and Specification
+Rev. 1.0. `10/17/2020`  
+Rev. 1.1. `10/31/2020`  
+
 ## Project Abstract<br />
-**Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Anyone who has a refrigerator, from cooking newbies to manias, can join our community. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
+**Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
 
 ## **Customer**<br />
 
@@ -13,7 +17,7 @@
   * Cooking manias who want to get some new ideas about what to cook, or share their own recipes and cooking tips with others
 
 ## **Competitive Landscape**<br />  
-Our main competitor is Beep, a barcode scanning service, and Yummly, a recipe recommendation service. We expect **Foodify** to be more competitive with respect to the following:
+Our main competitors are Beep, a barcode scanning service, and Yummly, a recipe recommendation service. We expect **Foodify** to be more competitive with respect to the following:
 
   * **Expiration date scanning through OCR**
     * Beep users must manually type in expiration date.
@@ -42,13 +46,13 @@ Our main competitor is Beep, a barcode scanning service, and Yummly, a recipe re
 ### Scenario
 - **GIVEN** the User is a member of the service
 - **WHEN** the User enters a valid email and password
-- **THEN** the User is directed to the `main-page` if the given email and password are valid.
+- **THEN** the User is directed to the `MainPage('/')` if the given email and password are valid.
 
 ### Acceptance test
 ```
 GIVEN a user with email "a@a.com" password "pw1" is a member of the service
 WHEN the User enters "a@a.com" in email input field and "pw1" in password input field and clicks `login-button`
-THEN the User is directed to the `main-page`.
+THEN the User is directed to the `MainPage('/')`.
 
 GIVEN email "b@b.com" password "pw2" is not a member of the service
 WHEN the User enters "b@b.com" in email input field and "pw2" in password input field and clicks `login-button`
@@ -58,21 +62,18 @@ THEN the alert with the message "email or password is invalid." pops up.
 ## Sign up
 **Feature:** User wants to sign up 
 **Actors:** User who is not a member of the service
-**Precondition:** User is in `sign-up-page`
-
-
-
+**Precondition:** User is in `SignUp Page('/signup')`
 
 ### Scenario
-- **GIVEN** the User in `sign-up-page`
+- **GIVEN** the User in `SignUp Page('/signup')`
 - **WHEN** the User enters new (email, password)
-- **THEN** the User is directed to the `main-page` if the given email doesn't already exist
+- **THEN** the User is directed to the `MainPage('/')` if the given email doesn't already exist
 
 ### Acceptance test
 ```
 GIVEN user with email "a@a.com" does not exist
 WHEN user enters ("a@a.com", "pw1") in (email, password) input field and clicks `create-account-button`
-THEN user is directed to the `login-page`.
+THEN user is directed to the `SignIn Page('/signin')`.
 ```
 
 ### Exception Test
@@ -97,20 +98,20 @@ THEN `create-account-button` should be  disabled
 | Precondition                         | User is member of service, User is in `find-password-page`|
 
 ### Scenario
-- **GIVEN** the User is on `find-password-page`
+- **GIVEN** the User is on `FindPassword Page('/findpw')`
 - **WHEN** the User enters valid email
 - **THEN** the password is sent to the user's email
   - **AND** alert message "Your password is sent to your mail" pops up
-  - **AND** the User is directed to `login-page`.
+  - **AND** the User is directed to `SignIn Page('/signin')`.
 
 ### Acceptance test
 ```
-GIVEN the User is in `find-password-page`
+GIVEN the User is in `FindPassword Page('/findpw')`
 AND user with email "a@a.com" and password "pw1" exists
 WHEN user enters "a@a.com" in email input field and clicks `find-button`
 THEN an email with content "Foodify: Your password is pw1" is sent to a@a.com
 AND alert message "Your password is sent to your mail" pops up
-AND the User is directed to `login-page`.
+AND the User is directed to `SignIn Page('/signin')`.
 ```
 
 ### Exception Test
@@ -176,14 +177,14 @@ THEN the User gets alarm "There is a new comment on article 1."
 - **GIVEN** logged-in User
 - **WHEN** the User clicks `add-item-button`
   - **AND** the User clicks 'OK' on camera access popup
-- **THEN** the User is directed to camera view
+- **THEN** the User is directed to `AddItem Page ('/item/add')`
 
 ### Acceptance test
 ```
 GIVEN the User account[For example, id:"id_in_database", password:"valid_password"],
 WHEN the user clicks `add-item-button`
 AND the User clicks 'OK' on camera access popup
-THEN the User is directed to camera view
+THEN the User is directed to `AddItem Page('/item/add')`
 ```
 ### Exception Test
 (1) User did not allow camera access
@@ -191,7 +192,7 @@ THEN the User is directed to camera view
 GIVEN the User account[For example, id:"id_in_database", password:"valid_password"],
 WHEN the user clicks `add-item-button`
 AND the User clicks `Don't Allow` on camera access popup
-THEN the User is directed to the `product-list-page`.
+THEN the User is directed to the `barcode` tab of `ItemConfirm Page('/item/confirm')`.
 ```
 
 ### Meta specs
@@ -199,21 +200,21 @@ THEN the User is directed to the `product-list-page`.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can scan item's barcode number| 
 | Actors                                   |User| 
-| Precondition                         | User logged in, User allowed camera access, User is on `barcode-scan camera view`|
+| Precondition                         | User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
-- **GIVEN** User is on `barcode-scan camera view`
+- **GIVEN** User is on `barcode` tab of `AddItem Page('/item/add')`
 - **WHEN** the User scans the product's barcode
   - **AND** the barcode is recognized correctly
-- **THEN** the User is directed to expiration-date camera view
+- **THEN** the User is directed to `expiration` tab of `AddItem Page('/item/add')`
   - **AND** barcode scan result is displayed on top
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode-scan camera view`
+GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User scans the product's barcode[For example, barcode: "8801019306495"]
 AND the barcode is recognized correctly
-THEN the User is directed to `expiration-date camera view`
+THEN the User is directed to `expiration` tab of `AddItem Page('/item/add')`
 AND barcode scan result[For example, barcode: "8801019306495", name: "냉장서울우유1L" category: "유제품"] is displayed on top
 ```
 
@@ -222,18 +223,18 @@ AND barcode scan result[For example, barcode: "8801019306495", name: "냉장서�
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can scan barcode again|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User allowed camera access, User is on `expiration-date camera view`|
+| Precondition                                   |User logged in, User allowed camera access, User is on `expiration` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
-- **GIVEN** the User is on `expiration-date camera view`
-- **WHEN** the User clicks `retake-button`
-- **THEN** the User is directed back to `barcode-scan camera view`
+- **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_retake` button
+- **THEN** the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `expiration-date camera view`
-WHEN the User clicks `retake-button`
-THEN the User is directed back to `barcode-scan camera view`
+GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_retake` button
+THEN the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
 ```
 
 ### Meta specs
@@ -241,36 +242,36 @@ THEN the User is directed back to `barcode-scan camera view`
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can manually edit item information (barcode number, item name) |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User allowed camera access, User is on `expiration-date camera view` |
+| Precondition                                   |User logged in, User allowed camera access, User is on `expiration` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
-- **GIVEN** the User is on `expiration-date camera view`
-- **WHEN** the User clicks `edit-button` on top banner
+- **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_edit` button on top banner
 - **THEN** `edit-barcode-prompt` pops up
 
-- **GIVEN** the `edit-barcode-prompt` popped up on `expiration-date camera view`
+- **GIVEN** the `edit-barcode-prompt` popped up on `expiration` tab of `AddItem Page('/item/add')`
 - **WHEN** the User fills in both barcode number and item name on input field
-  - **AND** the User clicks `OK-button`
+  - **AND** the User clicks `btn_ok` button
 - **THEN** the `edit-barcode-prompt` disappears
 
 ### Acceptance test
 ```
-GIVEN the User is on `expiration-date camera view`
-WHEN the User clicks `edit-button` on top banner
+GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_edit` on top banner
 THEN prompt[For example, Product name: _____, Barcode name: _____, Category: ____] pops up
 
-GIVEN the `edit-barcode-prompt` popped up on `expiration-date camera view`
+GIVEN the `edit-barcode-prompt` popped up on `expiration` tab of `AddItem Page('/item/add')`
 WHEN the User fills in the input field[For example, Product name: "냉장서울우유1L", Barcode name: "8801019306495", Category: "유제품"] 
-AND the User clicks `OK-button`
+AND the User clicks `btn_ok`
 THEN the `edit-barcode-prompt` disappears
 ```
 
 ### Exception Test
 (1) Input field for `Product name` is empty
 ```
-GIVEN the edit-barcode-prompt popped up on `expiration-date camera view`
+GIVEN the edit-barcode-prompt popped up on `expiration` tab of `AddItem Page('/item/add')`
 WHEN the User fills in the input field[For example, Product name: "", Barcode name: "", Category: ""] 
-THEN the `OK-button` is disabled
+THEN the `btn_ok` button is disabled
 AND the placeholder for `Product name` input field is set to "Product Name should be filled in"
 ```
 
@@ -282,18 +283,18 @@ AND the placeholder for `Product name` input field is set to "Product Name shoul
 | Precondition                                   |User logged in, User allowed camera access, User is on  `expiration-date camera view` |
 
 ### Scenario
-- **GIVEN** the User is on  `expiration-date camera view`
+- **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
 - **WHEN** the User scans the product's expiration date
   - **AND** the expiration date is recognized correctly
-- **THEN** the User is directed to `barcode-scan camera view`
+- **THEN** the User is directed to `barcode` tab of `AddItem Page('/item/add')`
   - **AND** expiration date scan result is displayed on top
 
 ### Acceptance test
 ```
-GIVEN the User is on  `expiration-date camera view`
+GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
 WHEN  the User scans the product's expiration date[For example, Expiration date: "2020/10/22"]
 AND the expiration date is recognized correctly
-THEN the User is directed to `barcode-scan camera view`
+THEN the User is directed to `barcode` tab of `AddItem Page('/item/add')`
 AND expiration date scan result[For example, Expiration date: "2020/10/22"] is displayed on top
 ```
 
@@ -305,15 +306,15 @@ AND expiration date scan result[For example, Expiration date: "2020/10/22"] is d
 | Precondition                                   |User logged in, User allowed camera access, User is on `barcode-scan camera view`|
 
 ### Scenario
-- **GIVEN** the User is on `barcode-scan camera view`
-- **WHEN** the User clicks `retake-button`
-- **THEN** the User is directed back to `expiration-date camera view`
+- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_retake`
+- **THEN** the User is directed back to `expiration` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode-scan camera view`
-WHEN the User clicks `retake-button`
-THEN the User is directed back to `expiration-date camera view`
+GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_retake`
+THEN the User is directed back to `expiration` tab of `AddItem Page('/item/add')`
 ```
 
 ### Meta specs 
@@ -321,67 +322,67 @@ THEN the User is directed back to `expiration-date camera view`
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can manually edit expiration date |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User allowed camera access, User is on `barcode-scan camera view` |
+| Precondition                                   |User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')` |
 
 ### Scenario
-- **GIVEN** the User is on `barcode-scan camera view`
-- **WHEN** the User clicks `edit-button` on top banner
+- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_edit` on top banner
 - **THEN** `edit-expiration-prompt` pops up
 
-- **GIVEN** the `edit-expiration-prompt` popped up on `barcode-scan camera view`
+- **GIVEN** the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
 - **WHEN** the User fills in expiration date on input field
-  - **AND** the User clicks `OK-button`
+  - **AND** the User clicks `btn_ok`
 - **THEN** the `edit-expiration-prompt` disappears
 
-- **GIVEN** the `edit-expiration-prompt` popped up on `barcode-scan camera view`
+- **GIVEN** the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
 - **WHEN** the User checks on no-expiration-checkbox
-  - **AND** the User clicks `OK-button`
+  - **AND** the User clicks `btn_ok`
 - **THEN** the `edit-expiration-prompt` disappears
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode-scan camera view`
-WHEN the User clicks `edit-button` on top banner
+GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_edit` on top banner
 THEN prompt[For example, Expiration date: _____] pops up
 
-GIVEN the `edit-expiration-prompt` popped up on `barcode-scan camera view`
+GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User fills in the input field[For example, Expiration date: "2020/10/22"] 
-AND the User clicks `OK-button`
+AND the User clicks `btn_ok`
 THEN the `edit-expiration-prompt` disappears
 
-GIVEN the `edit-expiration-prompt` popped up on `barcode-scan camera view`
+GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User checks on no-expiration-checkbox
-AND the User clicks `OK-button`
+AND the User clicks `btn_ok`
 THEN the `edit-expiration-prompt` disappears
 ```
 
 ### Exception Test
 (1) Input field for `Expiration date` is empty & checkbox is not checked
 ```
-GIVEN the `edit-expiration-prompt` popped up on `barcode-scan camera view`
+GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User does not fill in the input field[For example, Expiration date: "00/00/00"] 
 AND the User does not check on no-expiration-checkbox 
-THEN the `OK-button` is disabled
+THEN the `btn_ok` is disabled
 AND warning-prompt[For example, "If no expiration date, check on checkbox"] pops up 
 ```
 
 ### Meta specs
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can stop scanning when clicking on `done-button`|
+| FeatureName                        |User can stop scanning when clicking on `btn_done`|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User allowed camera access, User is on `barcode-scan camera view`|
+| Precondition                                   |User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
-- **GIVEN** the User is on `barcode-scan camera view`
-- **WHEN** the User clicks `done-button`
-- **THEN** the User is directed back to `product-list-page`
+- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_done`
+- **THEN** the User is directed back to `ItemConfirm Page ('/item/confirm')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode-scan camera view`
-WHEN the User clicks `done-button`
-THEN the User is directed back to `product-list-page`
+GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_done`
+THEN the User is directed back to `ItemConfirm Page ('/item/confirm')`
 ```
 
 ### Meta specs 
@@ -389,26 +390,26 @@ THEN the User is directed back to `product-list-page`
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can stop/continue scanning after checking scanned product list |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User allowed camera access, User is on `product-list-page` |
+| Precondition                                   |User logged in, User allowed camera access, User is on `ItemConfirm Page ('/item/confirm')`|
 
 ### Scenario
-- **GIVEN** the User is on `product-list-page`
-- **WHEN** the User clicks `confirm-button`
-- **THEN** the User is directed back to `main-page`
+- **GIVEN** the User is on `ItemConfirm Page ('/item/confirm')`
+- **WHEN** the User clicks `btn_confirm` button
+- **THEN** the User is directed back to `Main Page ('/')`
 
-- **GIVEN** the User is on `product-list-page`
-- **WHEN** the User clicks `automatic-mode-button`
-- **THEN** the User is directed back to `barcode-scan camera view`
+- **GIVEN** the User is on `ItemConfirm Page ('/item/confirm')`
+- **WHEN** the User clicks `btn_webcam_mode` button
+- **THEN** the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `product-list-page`
-WHEN the User clicks `confirm-button`
-THEN the User is directed back to `main-page`
+GIVEN the User is on `ItemConfirm Page ('/item/confirm')`
+WHEN the User clicks `btn_confirm`
+THEN the User is directed back to `Main Page ('/')`
 
-GIVEN the User is on `product-list-page`
-WHEN the User clicks `automatic-mode-button`
-THEN the User is directed back to `barcode-scan camera view`
+GIVEN the User is on `ItemConfirm Page ('/item/confirm')`
+WHEN the User clicks `btn_webcam_mode` button
+THEN the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
 ```
 
 ### Meta specs
@@ -419,38 +420,37 @@ THEN the User is directed back to `barcode-scan camera view`
 | Precondition                                   |User logged in, User allowed camera access, User is on `barcode-scan camera view`|
 
 ### Scenario
-- **GIVEN** User is on `barcode-scan camera view`
+- **GIVEN** User is on `barcode` tab of `AddItem Page('/item/add')`
 - **WHEN** the User scans the product's barcode
   - **AND** the barcode is recognized correctly
-- **THEN** the User is directed to expiration-date camera view
+- **THEN** the User is directed to `expiration` tab of `AddItem Page('/item/add')`
   - **AND** barcode scan result is displayed on top
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode-scan camera view`
+GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User scans the product's barcode[For example, barcode: "8801019306495"]
 AND the barcode is recognized correctly
-THEN the User is directed to `expiration-date camera view`
+THEN the User is directed to `expiration` tab of `AddItem Page('/item/add')`
 AND barcode scan result[For example, barcode: "8801019306495", name: "냉장서울우유1L" category: "유제품"] is displayed on top
 ```
-
 
 ### Meta specs 
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can delete item in the fridge |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User has some item in the fridge, User is on `main-page` |
+| Precondition                                   |User logged in, User has some item in the fridge, User is on `Main Page ('/')`|
 
 ### Scenario
-- **GIVEN** User is on `main-page`
-- **WHEN** the User clicks `delete-button` of the target item
+- **GIVEN** User is on `Main Page ('/')`
+- **WHEN** the User clicks `btn_delete` of the target item
 - **THEN** the target item is deleted from the fridge
 
 ### Acceptance test
 ```
-GIVEN the User is on `main-page`
-WHEN the User clicks `delete-button` of "냉장서울우유1L" in the fridge
+GIVEN the User is on `Main Page ('/')`
+WHEN the User clicks `btn_delete` of "냉장서울우유1L" in the fridge
 THEN the item "냉장서울우유1L" is deleted from the fridge
 ```
 ## Personal Recipe Recommendation
@@ -462,23 +462,23 @@ THEN the item "냉장서울우유1L" is deleted from the fridge
 | Precondition                                   |User logged in, User's fridge is not empty, User is on `main-page`|
 
 ### Scenario
-- **GIVEN** the User is on `main-page`
+- **GIVEN** the User is on `Main Page ('/')`
 - **WHEN** the User drags and drops ingredients from the fridge to the basket
-- **THEN** the `get-recommendation-button` is enabled
+- **THEN** the `btn_find_recipe` button is enabled
 
-- **GIVEN** the `get-recommendation-button` is enabled
-- **WHEN** the User clicks enabled `get-recommendation-button`
-- **THEN** the User is directed to `preference-choosing-page`.
+- **GIVEN** the `btn_find_recipe` is enabled
+- **WHEN** the User clicks the `btn_find_recipe` button
+- **THEN** the User is directed to `Preference Page ('/preference')`.
 
 ### Acceptance Test
 ```
-GIVEN the User is on `main-page`
+GIVEN the User is on `Main Page ('/')`
 WHEN the User drags ingredients[For example, "tomato","cheese","olive"] from his/her fridge to the basket
-THEN `get-recommendation-button` is enabled
+THEN `btn_find_recipe` is enabled
 
-GIVEN the `get-recommendation-button` is enabled
-WHEN the User clicks enabled `get-recommendation-button`
-THEN the User is directed to `preference-choosing-page`.
+GIVEN the `btn_find_recipe` is enabled
+WHEN the User clicks the `btn_find_recipe` button
+THEN the User is directed to `Preference Page ('/preference')`.
 ```
 
 ### Meta specs
@@ -486,20 +486,20 @@ THEN the User is directed to `preference-choosing-page`.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can choose preference options for recipe recommendation|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User's fridge is not empty, User's basket is not empty, User is on `preference-choosing-page`|
+| Precondition                                   |User logged in, User's fridge is not empty, User's basket is not empty, User is on `Preference Page ('/preference')`|
 
 ### Scenario
-- **GIVEN** the User is on `preference-choosing-page`
+- **GIVEN** the User is on `Preference Page ('/preference')`
 - **WHEN** the User chooses option
-  - **AND** the User clicks `done-button`
-- **THEN** the User is directed to `recipe-recommendation-result-page`.
+  - **AND** the User clicks `btn_done`
+- **THEN** the User is directed to `RecipeRecommendation Page ('/recipes')`.
 
 ### Acceptance Test
 ```
-GIVEN the User is on `preference-choosing-page`
+GIVEN the User is on `Preference Page ('/preference')`
 WHEN the User chooses option[For example, "Vegan", "Italian"]
-AND the User clicks `done-button`
-THEN the User is directed to `recipe-recommendation-result-page`.
+AND the User clicks `btn_done`
+THEN the User is directed to `RecipeRecommendation Page ('/recipes')`.
 ```
 
 ### Meta specs
@@ -507,24 +507,24 @@ THEN the User is directed to `recipe-recommendation-result-page`.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can choose a recipe from the recommendation page |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User's fridge is not empty, User's basket is not empty, User is on `recipe-recommendation-result-page` |
+| Precondition                                   |User logged in, User's fridge is not empty, User's basket is not empty, User is on `RecipeRecommendation Page ('/recipes')`.
 
 ### Scenario
-- **GIVEN** the User is on `recipe-recommendation-result-page`
+- **GIVEN** the User is on `RecipeRecommendation Page ('/recipes')`
 - **WHEN** the User clicks a recipe
-- **THEN** the User is directed to the `recipe-detail-page` with corresponding recipe.
+- **THEN** the User is directed to the `RecipeDetail Page ('/recipes/:id')` of the recipe.
 
-- **GIVEN** the User is on `recipe-detail-page`
+- **GIVEN** the User is on `RecipeDetail Page ('/recipes/:id')`
 - **WHEN** the User clicks the play button of the recipe video
 - **THEN** the video is played.
 
 ### Acceptance Test
 ```
-GIVEN the User is on `recipe-recommendation-result-page`
+GIVEN the User is on `RecipeRecommendation Page ('/recipes')`
 WHEN the User clicks a recipe[For example, "tomato cheese pasta"]
-THEN the User is directed to `recipe-detail-page` with corresponding recipe.
+THEN the User is directed to `RecipeDetail Page ('/recipes/:id')` with corresponding recipe.
 
-GIVEN the User is in the `recipe-detail-page`[For example, "tomato cheese pasta"]
+GIVEN the User is in the `RecipeDetail Page ('/recipes/:id')`[For example, "tomato cheese pasta"]
 WHEN the User clicks the play button of the recipe video
 THEN the video is played.
 ```
@@ -533,30 +533,30 @@ THEN the video is played.
 (1) There exists no recipe for selected ingredients & options
 ```
 GIVEN the User selects ingredients[For example, "Beef", "Egg"] and options[For example, "Vegan"]
-WHEN the User clicks `done-button` on `preference-choosing-page`
-THEN message "No results for given ingredients & preference" is shown on top of `recipe-recommendation-result-page`
-AND popular recipes are shown on `recipe-recommendation-result-page`
+WHEN the User clicks `btn_done` button on `Preference Page ('/preference')`
+THEN message "No results for given ingredients & preference" is shown on top of `RecipeRecommendation Page ('/recipes')`
+AND popular recipes are shown on `RecipeRecommendation Page ('/recipes')`
 ```
 
 ### Meta specs
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can write a comment in `recipe-detail-page`|
+| FeatureName                        |User can write a comment in `RecipeDetail Page ('/recipes/:id')`|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User is on `recipe-detail-page`|
+| Precondition                                   |User logged in, User is on `RecipeDetail Page ('/recipes/:id')`|
 
 ### Scenario
-- **GIVEN** the User is on `recipe-detail-page`
+- **GIVEN** the User is on `RecipeDetail Page ('/recipes/:id')`
 - **WHEN** the User types comment in comment-input field
-- ** AND ** the User clicks `submit-button`
+- ** AND ** the User clicks `btn_add_comment`
 - **THEN** a new comment is created
   - **AND** the comment-input field is cleared. 
 
 ### Acceptance Test
 ```
-GIVEN the User is on `recipe-detail-page`[For example, "tomato cheese pasta"]
+GIVEN the User is on `RecipeDetail Page ('/recipes/:id')`[For example, "tomato cheese pasta"]
 WHEN the User types comment[For example, "comment1"] in comment-input field
-AND the User clicks `submit-button`
+AND the User clicks `btn_add_comment`
 THEN the new comment[For example, "comment1"]  is created
 AND the comment-input field is cleared.
 ```
@@ -564,79 +564,79 @@ AND the comment-input field is cleared.
 ### Meta specs 
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can go to `main-page` by clicking `back-button` |
+| FeatureName                        |User can go to `Main Page ('/')` by clicking `back-button` |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User is on `recipe-detail-page`, User is on either one of `user-preference-choosing-page` / `recipe-recommendation-result-page` / `recipe-detail-page` |
+| Precondition                                   |User logged in, User is on `RecipeDetail Page ('/recipes/:id')`, User is on either one of `Preference Page ('/preference')` / `RecipeRecommendation Page ('/recipes')` / `RecipeDetail Page ('/recipes/:id')` |
 
 ### Scenario
-- **GIVEN** the User is on either one of `user-preference-choosing-page` / `recipe-recommendation-result-page` / `recipe-detail-page`
-- **WHEN** the User clicks `back-button`
+- **GIVEN** the User is on either one of `Preference Page ('/preference')` / `RecipeRecommendation Page ('/recipes')` / `RecipeDetail Page ('/recipes/:id')`
+- **WHEN** the User clicks `btn_back` button
 - **THEN** alert appears
 
-- **GIVEN** alert is shown on either one of `user-preference-choosing-page` / `recipe-recommendation-result-page` / `recipe-detail-page`
+- **GIVEN** alert is shown on either one of `Preference Page ('/preference')` / `RecipeRecommendation Page ('/recipes')` / `RecipeDetail Page ('/recipes/:id')`
 - **WHEN** the User clicks "yes"
-- **THEN** the User is directed to the `main-page`
+- **THEN** the User is directed to the `Main Page('/')`
 
-- **GIVEN** alert is shown on either one of `user-preference-choosing-page` / `recipe-recommendation-result-page` / `recipe-detail-page`
+- **GIVEN** alert is shown on either one of `Preference Page ('/preference')` / `RecipeRecommendation Page ('/recipes')` / `RecipeDetail Page ('/recipes/:id')`
 - **WHEN** the User clicks "no"
 - **THEN** the User stays on the original page
 
 ### Acceptance Test
 ```
-GIVEN the User is on `user-preference-choosing-page`
-WHEN the User clicks `back-button`
+GIVEN the User is on `Preference Page ('/preference')`
+WHEN the User clicks `btn_back`
 THEN alert with message[For example, "Do you want to go back to main page? all your choices will be lost"] appears.
 
-GIVEN the User is on `recipe-recommendation-result-page`
-WHEN the User clicks `back-button`
+GIVEN the User is on `RecipeRecommendation Page ('/recipes')`
+WHEN the User clicks `btn_back`
 THEN alert with message[For example, "Do you want to go back to main page? all your choices will be lost"] appears.
 
-GIVEN the User is on `recipe-detail-page`
-WHEN the User clicks `back-button`
+GIVEN the User is on `RecipeDetail Page ('/recipes/:id')`
+WHEN the User clicks `btn_back`
 THEN alert with message[For example, "Do you want to go back to main page? all your choices will be lost"] appears.
 
-GIVEN alert is shown on `user-preference-choosing-page`
+GIVEN alert is shown on `Preference Page ('/preference')`
 WHEN the User clicks "yes"
-THEN the User is directed to the `main-page`
+THEN the User is directed to the `Main Page('/')`
 
-GIVEN alert is shown on `user-preference-choosing-page`
+GIVEN alert is shown on `Preference Page ('/preference')`
 WHEN the User clicks "no"
-THEN the User stays on `user-preference-choosing-page`
+THEN the User stays on `Preference Page ('/preference')`
 
-GIVEN alert is shown on `recipe-recommendation-result-page`
+GIVEN alert is shown on `RecipeRecommendation Page ('/recipes')`
 WHEN the User clicks "yes"
-THEN the User is directed to the `main-page`
+THEN the User is directed to the `Main Page('/')`
 
-GIVEN alert is shown on `recipe-recommendation-result-page`
+GIVEN alert is shown on `RecipeRecommendation Page ('/recipes')`
 WHEN the User clicks "no"
-THEN the User stays on `recipe-recommendation-result-page`
+THEN the User stays on `RecipeRecommendation Page ('/recipes')`
 
-GIVEN alert is shown on `recipe-detail-page`
+GIVEN alert is shown on `RecipeDetail Page ('/recipes/:id')`
 WHEN the User clicks "yes"
-THEN the User is directed to the `main-page`
+THEN the User is directed to the `Main Page('/')`
 
-GIVEN alert is shown on `recipe-detail-page`
+GIVEN alert is shown on `RecipeDetail Page ('/recipes/:id')`
 WHEN the User clicks "no"
-THEN the User stays on `recipe-detail-page`
+THEN the User stays on `RecipeDetail Page ('/recipes/:id')`
 ```
 
 ## Community
 ### Meta specs
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can go to `community-page` from `main-page`|
+| FeatureName                        |User can go to `Community Page ('/community')` from `Main Page('/')`|
 | Actors                                   |Logged-in user |
-| Precondition                                   |User should be a member of the service, User is on `main-page`|
+| Precondition                                   |User should be a member of the service, User is on `Main Page('/')`|
 
-- **GIVEN** the User is on `main-page`
-- **WHEN** the User clicks `community-board-button`
-- **THEN**the User is directed to `community-page`.
+- **GIVEN** the User is on `Main Page('/')`
+- **WHEN** the User clicks `btn_community`
+- **THEN**the User is directed to `Community Page ('/community')`.
 
 ### Acceptance Test
 ```
-GIVEN the User is on `main-page`
-WHEN the User clicks `community-board-button`
-THEN the User is directed to `community-page`.
+GIVEN the User is on `Main Page('/')`
+WHEN the User clicks `btn_community`
+THEN the User is directed to `Community Page ('/community')`.
 ```
 
 ### Meta specs 
@@ -644,34 +644,34 @@ THEN the User is directed to `community-page`.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can create article on community |
 | Actors                                   |Logged-in user |
-| Precondition                                   |User should be a member of the service, User is on `community-page` |
+| Precondition                                   |User should be a member of the service, User is on `Community Page ('/community')`.|
 
-- **GIVEN** the User is on `community-page`
-- **WHEN** the User clicks `create-article-button`
-- **THEN**the User is directed to `create-article-page`.
+- **GIVEN** the User is on `Community Page ('/community')`
+- **WHEN** the User clicks `btn_create`
+- **THEN**the User is directed to `ArticleCreate Page ('/community/create')`.
 
-- **GIVEN** the User is on `create-article-page`
+- **GIVEN** the User is on `ArticleCreate Page ('/community/create')`
 - **WHEN** the User types title and content field
-- **THEN**the User is directed to `article-detail-page`.
+- **THEN**the User is directed to `ArticleDetail Page ('/community/:id')`.
 
 ### Acceptance Test
 ```
-GIVEN the User is on `community-page`
-WHEN the User clicks `create-article-button`
-THEN the User is directed to `create-article-page`.
+GIVEN the User is on `Community Page ('/community')`
+WHEN the User clicks `btn_create` button
+THEN the User is directed to `ArticleCreate Page ('/community/create')`.
 
-GIVEN the User is on `create-article-page`
+GIVEN the User is on `ArticleCreate Page ('/community/create')`
 WHEN the User types "title1" in the title field and "content1" in the content field 
-AND the user clicks `submit-button`
-THEN the User is directed to `article-detail-page`
+AND the user clicks `btn_submit`
+THEN the User is directed to `ArticleDetail Page ('/community/:id')`
 ```
 
 ### Exception Test
-(1) When the text input is empty, `submit-button` should be disabled.
+(1) When the text input is empty, `btn_submit` should be disabled.
 ```
-GIVEN the User is on `create-article-page`
+GIVEN the User is on `ArticleCreate Page ('/community/create')`
 WHEN the User types "" in the title field and "" in the content field 
-THEN the `submit-button` is disabled
+THEN the `btn_submit` is disabled
 ```
 
 ### Meta specs
@@ -679,22 +679,22 @@ THEN the `submit-button` is disabled
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can edit his/her own article in the community|
 | Actors                                   |Logged-in user who has written some articles. |
-| Precondition                                   |User should be in his/her own `article-detail-page`.|
+| Precondition                                   |User should be in his/her own `ArticleDetail Page ('/community/:id')`.|
 
 ### Scenario
-- **GIVEN** the User is on `article-detail-page` of his/her own page
-- **WHEN** the User clicks `edit-article-button`
-- **THEN** the `edit-article-page` opens.
+- **GIVEN** the User is on `ArticleDetail Page ('/community/:id')` of his/her own page
+- **WHEN** the User clicks `btn_edit` button
+- **THEN** the User is directed to `ArticleEdit Page ('/community/:id/edit')`
 
 - **WHEN** the User modifies the content of the content input
-  - **AND** the User clicks `submit-button`
+  - **AND** the User clicks `btn_submit`
 - **THEN** the article is edited.
 
 ### Acceptance test
 ```
-WHEN the User clicks `edit-article-button`
-THEN `edit-article-page` opens.
-WHEN the User types "edited title" in the title field and "edited content" in the content field and clicks `submit-button`
+WHEN the User clicks `btn_edit`
+THEN `ArticleEdit Page ('/community/:id/edit')` opens.
+WHEN the User types "edited title" in the title field and "edited content" in the content field and clicks `btn_submit`
 THEN the article is updated with the given title and content.
 ```
 ### Exception test
@@ -706,19 +706,19 @@ THEN the alert with message "Do you want to go back? Edited content will be lost
 WHEN the User clicks `OK-button`
 THEN `article-detail-page` opens.
 
-GIVEN the User is on `article-edit-page`
-WHEN the User types "edited content 2" and clicks `back-button`
+GIVEN the User is on `ArticleEdit Page ('/community/:id/edit')`
+WHEN the User types "edited content 2" and clicks `btn_back`
 THEN the alert with message "Do you want to go back? Edited content will be lost" appears.
-WHEN the User clicks `cancel-button`
-THEN the User stays in `article-edit-page`
+WHEN the User clicks "cancel"
+THEN the User stays in `ArticleEdit Page ('/community/:id/edit')`
 ```
 (2) User clicks back button with empty content
 ```
-GIVEN the User is on `article-edit-page`
-WHEN the User erase content and clicks `submit-button`
+GIVEN the User is on `ArticleEdit Page ('/community/:id/edit')`
+WHEN the User erase content and clicks `btn_submit`
 THEN the alert with message "The content of the article cannot be blank." appears.
-WHEN the User clicks `OK-button`
-THEN the User stays in `article-edit-page`
+WHEN the User clicks "ok"
+THEN the User stays in `ArticleEdit Page ('/community/:id/edit')`
 ```
 
 ### Meta specs 
@@ -726,26 +726,26 @@ THEN the User stays in `article-edit-page`
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User wants to delete his/her own article in the community |
 | Actors                                   |Logged-in user who has written some articles. |
-| Precondition                                   |User should be in his/her own `article-detail-page`. |
+| Precondition                                   |User should be in his/her own `ArticleDetail Page ('/community/:id')`. |
 
 ### Scenario
-- **GIVEN** the User is on `article-detail-page` of his/her own article
-- **WHEN** the User clicks `delete-article-button`
+- **GIVEN** the User is on `ArticleDetail Page ('/community/:id')` of his/her own article
+- **WHEN** the User clicks `btn_delete` button
 - **THEN** the alert with message "Are you sure? Deleting cannot be undone." appears.
-- **WHEN** the User clicks `OK-button`
+- **WHEN** the User clicks "ok"
 - **THEN** the article is deleted.
-- **WHEN** the User clicks `cancel-button`
-- **THEN** the User stays in `article-detail-page`
+- **WHEN** the User clicks "cancel"
+- **THEN** the User stays in `ArticleDetail Page ('/community/:id')`
 
 **Acceptance Test:**
 ```
-GIVEN the User is on `article-detail-page` of his/her own article
-WHEN the User clicks `delete-article-button`
+GIVEN the User is on `ArticleDetail Page ('/community/:id')` of his/her own article
+WHEN the User clicks `btn_delete`
 THEN the alert with the message "Are you sure? Deleting cannot be undone." appears.
-WHEN the User clicks `OK-button` on the alert message
+WHEN the User clicks "ok" on the alert message
 THEN the article is deleted.
-WHEN the User clicks `cancel-button` on the alert message
-THEN the User stays in `article-detail-page`
+WHEN the User clicks "cancel" on the alert message
+THEN the User stays in `ArticleDetail Page ('/community/:id')`
 ```
 
 
@@ -754,19 +754,19 @@ THEN the User stays in `article-detail-page`
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User wants to create a new comment to the article|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User is in `article-detail-page`|
+| Precondition                                   |User logged in, User is in `ArticleDetail Page ('/community/:id')`|
 
 ### Scenario
-- **GIVEN** the User is in `article-detail-page`
+- **GIVEN** the User is in `ArticleDetail Page ('/community/:id')`
 - **WHEN** the User enters comment in comment input field
-  - **AND** the User clicks `create-comment-button`
+  - **AND** the User clicks `btn_add_comment`
 - **THEN** a new comment with the given content is created.
 
 ### Acceptance test
 ```
-GIVEN the User is in `article-detail-page`
+GIVEN the User is in `ArticleDetail Page ('/community/:id')`
 WHEN the User enters "comment1" in comment input field
-AND the User clicks `create-comment-button`
+AND the User clicks `btn_add_comment`
 THEN a new comment with content "comment1" is created.
 AND the User stays in the current page.
 ```
@@ -774,9 +774,9 @@ AND the User stays in the current page.
 ### Exception Test
 (1) Input field for comment is empty
 ```
-GIVEN the User is in `article-detail-page`
+GIVEN the User is in `ArticleDetail Page ('/community/:id')`
 WHEN user enters nothing in comment input field
-THEN the `create-comment-button` is disabled.
+THEN the `btn_add_comment` is disabled.
 ```
 
 
@@ -785,40 +785,40 @@ THEN the `create-comment-button` is disabled.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User wants to edit a comment he/she created |
 | Actors                                   |User |
-| Precondition                                   |User logged in, User is in `article-detail-page`, User has created a comment in current article-detail page |
+| Precondition                                   |User logged in, User is in `ArticleDetail Page ('/community/:id')`, User has created a comment in current page |
 
 ### Scenario
-- **GIVEN** the User is in `article-detail-page`
+- **GIVEN** the User is in `ArticleDetail Page ('/community/:id')`
   - **AND** there is a comment created by the User
-- **WHEN** the User clicks `edit-comment-button` on the comment
+- **WHEN** the User clicks `btn_edit` on the comment
 - **THEN** `edit-comment-prompt` appears.
 
 - **GIVEN** `edit-comment-prompt` appeared
 - **WHEN** the User enters new comment content 
-  - **AND** the User clicks `edit-confirm-button`
+  - **AND** the User clicks "ok"
 - **THEN** the comment is edited with the given content.
 
 - **GIVEN** `edit-comment-prompt` appeared
-- **WHEN** the User clicks `edit-cancel-button`
+- **WHEN** the User clicks "cancel"
 - **THEN** the prompt disappears.
   - **AND** the content of the comment isn't edited.
 
 ### Acceptance test
 ```
-GIVEN the User is in `article-detail-page`
+GIVEN the User is in `ArticleDetail Page ('/community/:id')`
 AND there is a comment with content "comment1" created by the User
-WHEN the User clicks `edit-comment-button` on the comment
+WHEN the User clicks `btn_edit` on the comment
 THEN `edit-comment-prompt` that takes new content as input appears.
 AND the initial value of the input field is "comment1".
 
 GIVEN `edit-comment-prompt` appeared
 WHEN the User edits the input to "edited comment1"
-AND the User clicks `edit-confirm-button`
+AND the User clicks "ok"
 THEN the content of the comment is edited to "edited comment1"
 
 GIVEN `edit-comment-prompt` appeared
 WHEN the User edits the input to "edited comment1"
-AND the User clicks `edit-cancel-button`
+AND the User clicks "cancel"
 THEN the prompt disappears
 AND the content of the comment remains "comment1"
 ```
@@ -828,7 +828,7 @@ AND the content of the comment remains "comment1"
 ```
 GIVEN `edit-comment-prompt`appeared
 WHEN user enters nothing in comment input field
-THEN the `edit-confirm-button` is disabled.
+THEN the "ok" button is disabled.
 ```
 
 
@@ -837,51 +837,85 @@ THEN the `edit-confirm-button` is disabled.
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User wants to delete a comment he/she created|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User is in `article-detail-page`, User has created a comment in current article-detail page|
+| Precondition                                   |User logged in, User is in `ArticleDetail Page ('/community/:id')`, User has created a comment in current page|
 
 ### Scenario
-- **GIVEN** the User is in `article-detail-page`
+- **GIVEN** the User is in `ArticleDetail Page ('/community/:id')`
   - **AND** there is a comment created by the User
-- **WHEN** the User clicks `delete-comment-button` on the comment
+- **WHEN** the User clicks `btn_delete` on the comment
 - **THEN** `delete-comment-alert` appears.
 
 - **GIVEN** `delete-comment-alert` appeared
-- **WHEN** the User clicks `delete-confirm-button`
+- **WHEN** the User clicks "ok"
 - **THEN** the comment is deleted.
 
 - **GIVEN** `delete-comment-alert` appeared
-- **WHEN** the User clicks `delete-cancel-button`
+- **WHEN** the User clicks "cancel"
 - **THEN** the alert disappears.
 
 ### Acceptance test
 ```
-GIVEN the User is in `article-detail-page`
+GIVEN the User is in `ArticleDetail Page ('/community/:id')`
 AND there is a comment with content "comment1" created by the User
-WHEN the User clicks `delete-comment-button` on the comment
+WHEN the User clicks `btn_delete` on the comment
 THEN `delete-comment-alert` with the message "Are you sure you want to delete the comment?" appears.
 
 GIVEN `delete-comment-alert` appeared
-WHEN the User clicks `delete-confirm-button`
+WHEN the User clicks "ok"
 THEN the comment is deleted.
 
 GIVEN `delete-comment-alert` appeared
-WHEN the User clicks `delete-cancel-button`
+WHEN the User clicks "cancel"
 THEN the alert disappears.
 ```
 
+## Notification
+### Meta specs
+|        Index                             |                                                                        Content                                                                       |
+|---------------------------------|:---------------------------------------------------------------------------------------------------------------|
+| FeatureName                        |User can go to `Notification Page ('/notification')` from `Main Page('/')`|
+| Actors                                   |Logged-in user |
+| Precondition                                   |User should be a member of the service, User is on `Main Page('/')`|
 
+- **GIVEN** the User is on `Main Page('/')`
+- **WHEN** the User clicks `btn_notification`
+- **THEN**the User is directed to `Notification Page ('/notification')`.
 
+### Acceptance Test
+```
+GIVEN the User is on `Main Page('/')`
+WHEN the User clicks `btn_notification`
+THEN the User is directed to `Notification Page ('/notification')`.
+```
 
+### Meta specs 
+|        Index                             |                                                                        Content                                                                       |
+|---------------------------------|:---------------------------------------------------------------------------------------------------------------|
+| FeatureName                        |User can click each notification and be redirected to corresponding page|
+| Actors                                   |User|
+| Precondition                                   |User logged in, User is in `Notification Page ('/notification')`|
 
+### Scenario
+- **GIVEN** the User is in `Notification Page ('/notification')`
+- **WHEN** the User clicks `comment` type notification
+- **THEN** the User should be redirected to `ArticleDetail page (/community/:article_id)`. 
 
+- **GIVEN** the User is in `Notification Page ('/notification')`
+- **WHEN** the User clicks `expiration` type notification
+- **THEN** the User should be redirected to `Main page('/')`
+  - **AND** the selected item is highlighted.
 
+### Acceptance test
+```
+GIVEN the User is in `Notification Page ('/notification')`
+WHEN the User clicks `comment` type notification "User @alphago added comment to your article <BBQ Gwanghi Chicken>"
+THEN the User should be redirected to `ArticleDetail page (/community/1)`. 
 
-
-
-
-
-
-
+GIVEN the User is in `Notification Page ('/notification')`
+WHEN the User clicks `expiration` type notification "Item @Tomato is about to expire in @3 days"
+THEN the User should be redirected to `Main page('/')`
+AND the selected item "tomato" is highlighted.
+```
 
 ## User Interface Requirements
 ![UI Specification](https://github.com/swsnu/swpp2020-team1/blob/master/UI%20Specification_Team%201.png)
