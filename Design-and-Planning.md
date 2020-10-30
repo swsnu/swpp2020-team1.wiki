@@ -211,7 +211,6 @@ Relations between components listed above are as follows:
 In the backend design, we use models which have been discussed in the MVC architecture sections.
 Detailed specifications of RESTful APIs are as following:
 
-![Backend API](https://github.com/swsnu/swpp2020-team1/blob/master/image/Backend%20API.png | width=100)
 <img src="https://github.com/swsnu/swpp2020-team1/blob/master/image/Backend%20API.png" width="900" />
 
 * User: {email: string, password: string, nickname: string}
