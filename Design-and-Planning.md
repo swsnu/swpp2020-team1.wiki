@@ -149,7 +149,7 @@ Algorithms required for implementation are written below, based on their compone
 4. Item
 - `onClickDeleteButton()`: Call backend API (DELETE /item/count/:itemcount_id) 
 5. SignUp
-- `onClickSignUpButton(email: string, password: string, nickname: string)`: Call backend API(POST /signup) to create new user with [email, password, nickname]. If signup is successful, redirect to the SignIn Page('/signin').
+- `onClickSubmitButton(email: string, password: string, nickname: string)`: Call backend API(POST /signup) to create new user with [email, password, nickname]. If signup is successful, redirect to the SignIn Page('/signin').
 6. SignIn
 - `onClickSignInButton(email: string, password: string)`: Call backend API(POST /signin) to sign in with [email, password]. If the user provided a valid [email, password], redirect to Main Page ('/').
 - `onClickSignUpButton`: Redirect to SignUp Page ('/signup')
@@ -157,7 +157,8 @@ Algorithms required for implementation are written below, based on their compone
 7. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
 8. FindPassword
-- `onClickFindPasswordButton(email`: string): Send password to user's email.
+- `onClickMailButton(email: string)`: Send password to user's email.
+- `onClickBackButton`: Redirect to SignIn Page ('/signin')
 9. CameraView
 - `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
@@ -166,9 +167,9 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickRetakeButton`: User scan either the barcode number or expiration date again
 - `onClickEditButton`: User can edit either the barcode number or expiration date.
 11. ItemConfirm
-- `onClickAddItemButton`: Call backend API (POST /item) to manually add an item 
-- `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add) 
-- `onClickConfirmButton`: Redirect  to Main Page ('/')
+- `onClickAddItemButton`: User can manually add an item 
+- `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
+- `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
 12. ItemEdit
 - `onClickEditItemButton`: User can edit either the barcode number or expiration date.
 13. Preference
@@ -180,19 +181,19 @@ Algorithms required for implementation are written below, based on their compone
 16. RecipePreview
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
 17. RecipeDetail
-- `onClickBackButton`: Redirect to Main Page ('/').
+- `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
 18. ArticleList
 - `onClickBackButton`: Redirect to Main Page ('/').
 - `onClickCreateButton`: Redirect to ArticleCreate Page ('/community/create')
 19. ArticleDetail
-- `onClickBackButton`: Redirect to Main Page ('/').
+- `onClickBackButton`: Redirect to Community Page ('/community').
 - `onClickEditButton`: Redirect to ArticleEdit Page ('/community/:id/edit')
 - `onClickDeleteButton`: Call backend API (DELETE /article/:article_id) to delete article.
 20. ArticleCreate
-- `onClickBackButton`: Redirect to Main Page ('/').
+- `onClickBackButton`: Redirect to Community Page ('/community').
 - `onClickSubmitButton`: Call backend API (POST /article) to create a new article. Redirect to Article page ('/community/:id').
 21. ArticleEdit
-- `onClickBackButton`: Redirect to Main Page ('/').
+- `onClickBackButton`: Redirect to Article Page ('/community/:id').
 - `onClickSubmitButton`: Call backend API (PUT /article/:article_id) to update article.
 22. NotificationList
 - `onClickBackButton`: Redirect to Main Page ('/').
