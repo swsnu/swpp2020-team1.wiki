@@ -59,7 +59,7 @@ The description of each model is as follows:
 
 ## **View**<br />
 User interface for our view design is as follows:
-<<@IMAGE>>
+![UI Specification](https://user-images.githubusercontent.com/44860976/97774480-757ded80-1b9b-11eb-999e-95547b16d3e6.png)
 
 The functionality and requirement for each page are as follows:
 1. SignUp Page ('/signup')
@@ -134,7 +134,7 @@ Controller design between views and models are as follows:
 
 ## **Frontend Components**<br />
 Tables below are the frontend components. The attributes and the methods of each component are listed in each box.
-<<@IMAGE>>
+![frontend_components](https://user-images.githubusercontent.com/44860976/97774460-4a939980-1b9b-11eb-8bd5-90b289d18e92.jpg)
 
 ## **Frontend Algorithms**<br />
 Algorithms required for implementation are written below, based on their component.
