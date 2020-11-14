@@ -170,38 +170,36 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickAddItemButton`: User can manually add an item 
 - `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
 - `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
-12. ItemEdit
-- `onClickEditItemButton`: User can edit either the barcode number or expiration date.
-13. Preference
+12. Preference
 - `onClickPreferenceTypeButton`: For each preference types(ex. vegan type / cuisine type / allergy type), store the user-selected options as states.
-14. PreferenceSelect
+13. PreferenceSelect
 - `onClickDoneButton(preferences: string)`: Call backend API (GET /pref/p1_type+p2_type+p3_type) to get recipe_id s of given preferences.
-15. RecipeList
+14. RecipeList
 - `onClickBackButton`: Redirect to Main Page ('/').
-16. RecipePreview
+15. RecipePreview
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
-17. RecipeDetail
+16. RecipeDetail
 - `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
-18. ArticleList
+17. ArticleList
 - `onClickBackButton`: Redirect to Main Page ('/').
 - `onClickCreateButton`: Redirect to ArticleCreate Page ('/community/create')
-19. ArticleDetail
+18. ArticleDetail
 - `onClickBackButton`: Redirect to Community Page ('/community').
 - `onClickEditButton`: Redirect to ArticleEdit Page ('/community/:id/edit')
 - `onClickDeleteButton`: Call backend API (DELETE /article/:article_id) to delete article.
-20. ArticleCreate
+19. ArticleCreate
 - `onClickBackButton`: Redirect to Community Page ('/community').
 - `onClickSubmitButton`: Call backend API (POST /article) to create a new article. Redirect to Article page ('/community/:id').
-21. ArticleEdit
+20. ArticleEdit
 - `onClickBackButton`: Redirect to Article Page ('/community/:id').
 - `onClickSubmitButton`: Call backend API (PUT /article/:article_id) to update article.
-22. NotificationList
+21. NotificationList
 - `onClickBackButton`: Redirect to Main Page ('/').
-23. Notification
+22. Notification
 - `onClickNotification`: If `type` of returned Notification object is `comment`, redirect to ArticleDetail page (/community/:article_id). If `type` of returned Notification object is `expiration`, redirect to Main page('/') with highlight on the item with `item_id`. Call backend API(PUT /noti/:noti_id) to set `is_read` of the clicked notification object as `true`.
-24. CommentList
+23. CommentList
 - `onClickAddCommentButton`: Call backend API(POST /article/:article_id/comment) to create new comment on specific article.
-25. Comment
+24. Comment
 - `onClickEditButton`: Call backend API (PUT /article/comment/:comment_id) to update the content of specific comment.
 - `onClickDeleteButton`: Call backend API(DELETE /article/comment/:comment_id) to delete the specific comment.
 
@@ -239,9 +237,9 @@ Detailed implementation plan is shown below. Estimated difficulty is represented
 
 | Page | Feature                      |  Difficulty  |  Time(Hour) |      Sprint    |
 |------|------------------------------|--------------|-------------|----------------|
-| SignUp | Sign up                      |  ★  |  3 |     3  |
-| SignIn | Sign up                      |  ★  |  3 |     3  |
-| FindPassword | Find password                    |  ★  |  3 |     3  |
+| SignUp | Sign up                      |  ★  |  3 |     4  |
+| SignIn | Sign up                      |  ★  |  3 |     4  |
+| FindPassword | Find password                    |  ★  |  3 |     4  |
 | ItemConfirm | Manually add item                    |  ★  |  5 |     3  |
 | AddItem | Connect camera                    |  ★★|  10 |     3  |
 |  | Recognize barcode                   |  ★★  |  10 |     3  |
@@ -249,7 +247,7 @@ Detailed implementation plan is shown below. Estimated difficulty is represented
 |  | Recognize food type                    |  ★★★  |  20 |     5  |
 | Main(ItemContainer) | Display added items    |  ★★  |  10 |     3  |
 |  | Modify quantity of an item      |  ★★  |  5 |    3  |
-| Main | Change container of an item |  ★★  |  5 |     3  |
+| Main | Change container of an item |  ★★  |  5 |     4  |
 |  | Drag and drop items to the basket  |  ★★★  |  10 |     4  |
 | Preference | Select preferences   |  ★  |  3 |     4  |
 |  Recipe Recommendation | Get search result from user inputs |  ★★★  |  15 |   4  |
