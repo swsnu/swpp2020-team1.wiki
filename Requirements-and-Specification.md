@@ -1,6 +1,7 @@
 # Requirements and Specification
 Rev. 1.0. `10/17/2020`  
 Rev. 1.1. `10/31/2020`  
+Rev. 1.2. `11/14/2020`
 
 ## Project Abstract<br />
 **Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
