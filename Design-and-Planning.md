@@ -1,5 +1,6 @@
 # Design and Planning
-Rev. 1.0. `10/31/2020`  
+Rev. 1.0. `10/31/2020`
+Rev. 2.0. `11/14/2020`  
 
 ## **Member**<br />
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
@@ -26,24 +27,24 @@ The description of each model is as follows:
   * **Item**
     * This model stores basic information[user_id, barcode_num, name, category_id] of each item.
     * `user_id` attribute is the foreign key from User model
-    * `barcode_num` attribute is the foreign key from `BarcodeInfo` model. If barcode number is not available, its value is set to -1.
+    * `barcode_num` attribute is the foreign key from `Barcode` model. If barcode number is not available, its value is set to -1.
     * `name` attribute refers to item name. Default value is automatically set by `BarcodeInfo` model through `barcode_name`. User can change `name` to customize.
+    * `container` attribute refers to container of the item. It can be one of [fridge, freezer, shelf].
     * `category_id` attribute is the foreign key from `Category` model.
   * **ItemCount**
-    * This model stores user-specific information[container, expiration_date, count] of the items.
-`container` attribute refers to type of container[fridge, freezer, shelf]
+    * This model stores user-specific information[expiration_date, count] of the items.
     * For a user, two same items with different expiration date are stored as separate record.
-    * If a newly added item has the same [container, expiration date] with already existing item, `count` is incremented. 
+    * If a newly added item has the same [expiration date] with already existing item, `count` is incremented. 
   * **Category**
     * This model stores the food categories available in the service.
-    * `category` refers to the narrow category of each item. For example, both "서울우유" and "매일우유" item should be mapped to "우유" category. `category` is necessary for accurate recipe recommendation. 
-  * **BarcodeInfo**
-    * This model stores the mapping between [barcode_number] and [item_name, category] of the item.
-    * `BarcodeInfo` model is used to provide item preview in the `AddItem` page. When user successfully scans the barcode number in camera view, item information should be displayed on top preview. For the scanned `barcode_number`, corresponding `item_name`, `category` is retrieved from the `BarcodeInfo` model.
+    * `name` refers to the narrow category of each item. For example, both "서울우유" and "매일우유" item should be mapped to "우유" category. `category` is necessary for accurate recipe recommendation. 
+  * **Barcode**
+    * This model stores the mapping between [barcode_number] and [item_name, category_id] of the item.
+    * `Barcode` model is used to provide item preview in the `AddItem` page. When user successfully scans the barcode number in camera view, item information should be displayed on top preview. For the scanned `barcode_number`, corresponding `item_name`, `category` is retrieved from the `Barcode` model.
   * **Notification**
     * This model stores notifications for the users.
     * `time` attribute refers to the notification creation time.
-    * `type` attribute refers to the type of notification: [comment, expiration]. `comment` notification is created when another user adds a comment to the user's article. `expiration` notification is generated when the expiration date is close to the current date.
+    * `noti_type` attribute refers to the type of notification: [comment, expiration]. `comment` notification is created when another user adds a comment to the user's article. `expiration` notification is generated when the expiration date is close to the current date.
     * `article_id` is set only when the `type` is `comment`. When the user clicks on `comment` type notification, the user is directed to `ArticleDetail` page of the specific article.
     * `item_id`is set only when the notification type is 'expiration'. When the user clicks on `expiration` type notification,  user is directed to the `Main` page with highlight on the specific item.
     * `is_read` attribute refers to whether the user has read the notification or not.
