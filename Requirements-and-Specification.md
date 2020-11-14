@@ -1,7 +1,6 @@
 # Requirements and Specification
 Rev. 1.0. `10/17/2020`  
 Rev. 1.1. `10/31/2020`  
-Rev. 1.2. `11/14/2020`
 
 ## Project Abstract<br />
 **Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
@@ -199,43 +198,20 @@ THEN the User is directed to the `barcode` tab of `ItemConfirm Page('/item/confi
 ### Meta specs
 |        Index                             |                                                                        Content                                                                       |
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can scan item's barcode number| 
-| Actors                                   |User| 
-| Precondition                         | User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')`|
-
-### Scenario
-- **GIVEN** User is on `barcode` tab of `AddItem Page('/item/add')`
-- **WHEN** the User scans the product's barcode
-  - **AND** the barcode is recognized correctly
-- **THEN** the User is directed to `expiration` tab of `AddItem Page('/item/add')`
-  - **AND** barcode scan result is displayed on top
-
-### Acceptance test
-```
-GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
-WHEN the User scans the product's barcode[For example, barcode: "8801019306495"]
-AND the barcode is recognized correctly
-THEN the User is directed to `expiration` tab of `AddItem Page('/item/add')`
-AND barcode scan result[For example, barcode: "8801019306495", name: "냉장서울우유1L" category: "유제품"] is displayed on top
-```
-
-### Meta specs
-|        Index                             |                                                                        Content                                                                       |
-|---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can scan barcode again|
 | Actors                                   |User|
 | Precondition                                   |User logged in, User allowed camera access, User is on `expiration` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
 - **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
-- **WHEN** the User clicks `btn_retake` button
-- **THEN** the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_retake_barcode` button
+- **THEN** the User is directed back to `barcode_retake` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
 GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
-WHEN the User clicks `btn_retake` button
-THEN the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_retake_barcode` button
+THEN the User is directed back to `barcode_retake` tab of `AddItem Page('/item/add')`
 ```
 
 ### Meta specs
@@ -257,11 +233,11 @@ THEN the User is directed back to `barcode` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
+GIVEN the User is on `expiration` or `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User clicks `btn_edit` on top banner
 THEN prompt[For example, Product name: _____, Barcode name: _____, Category: ____] pops up
 
-GIVEN the `edit-barcode-prompt` popped up on `expiration` tab of `AddItem Page('/item/add')`
+GIVEN the `edit-barcode-prompt` popped up on `expiration` or `barcode` tab of `AddItem Page('/item/add')`
 WHEN the User fills in the input field[For example, Product name: "냉장서울우유1L", Barcode name: "8801019306495", Category: "유제품"] 
 AND the User clicks `btn_ok`
 THEN the `edit-barcode-prompt` disappears
@@ -304,63 +280,24 @@ AND expiration date scan result[For example, Expiration date: "2020/10/22"] is d
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can scan expiration date again|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User allowed camera access, User is on `barcode-scan camera view`|
+| Precondition                                   |User logged in, User allowed camera access, User is on `expiration-date camera view`|
 
 ### Scenario
-- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
-- **WHEN** the User clicks `btn_retake`
-- **THEN** the User is directed back to `expiration` tab of `AddItem Page('/item/add')`
+- **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
+- **WHEN** the User clicks `btn_retake_expiration`
+- **THEN** the User is directed back to `expiration_retake` tab of `AddItem Page('/item/add')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
-WHEN the User clicks `btn_retake`
-THEN the User is directed back to `expiration` tab of `AddItem Page('/item/add')`
-```
-
-### Meta specs 
-|        Index                             |                                                                        Content                                                                       |
-|---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User can manually edit expiration date |
-| Actors                                   |User |
-| Precondition                                   |User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')` |
-
-### Scenario
-- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
-- **WHEN** the User clicks `btn_edit` on top banner
-- **THEN** `edit-expiration-prompt` pops up
-
-- **GIVEN** the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
-- **WHEN** the User fills in expiration date on input field
-  - **AND** the User clicks `btn_ok`
-- **THEN** the `edit-expiration-prompt` disappears
-
-- **GIVEN** the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
-- **WHEN** the User checks on no-expiration-checkbox
-  - **AND** the User clicks `btn_ok`
-- **THEN** the `edit-expiration-prompt` disappears
-
-### Acceptance test
-```
-GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
-WHEN the User clicks `btn_edit` on top banner
-THEN prompt[For example, Expiration date: _____] pops up
-
-GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
-WHEN the User fills in the input field[For example, Expiration date: "2020/10/22"] 
-AND the User clicks `btn_ok`
-THEN the `edit-expiration-prompt` disappears
-
-GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
-WHEN the User checks on no-expiration-checkbox
-AND the User clicks `btn_ok`
-THEN the `edit-expiration-prompt` disappears
+GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
+WHEN the User clicks `btn_retake_expiration`
+THEN the User is directed back to `expiration_retake` tab of `AddItem Page('/item/add')`
 ```
 
 ### Exception Test
 (1) Input field for `Expiration date` is empty & checkbox is not checked
 ```
-GIVEN the `edit-expiration-prompt` popped up on `barcode` tab of `AddItem Page('/item/add')`
+GIVEN the `edit-expiration-prompt` popped up on `expiration` tab of `AddItem Page('/item/add')`
 WHEN the User does not fill in the input field[For example, Expiration date: "00/00/00"] 
 AND the User does not check on no-expiration-checkbox 
 THEN the `btn_ok` is disabled
@@ -372,16 +309,16 @@ AND warning-prompt[For example, "If no expiration date, check on checkbox"] pops
 |---------------------------------|:---------------------------------------------------------------------------------------------------------------|
 | FeatureName                        |User can stop scanning when clicking on `btn_done`|
 | Actors                                   |User|
-| Precondition                                   |User logged in, User allowed camera access, User is on `barcode` tab of `AddItem Page('/item/add')`|
+| Precondition                                   |User logged in, User allowed camera access, User is on `expiration` tab of `AddItem Page('/item/add')`|
 
 ### Scenario
-- **GIVEN** the User is on `barcode` tab of `AddItem Page('/item/add')`
+- **GIVEN** the User is on `expiration` tab of `AddItem Page('/item/add')`
 - **WHEN** the User clicks `btn_done`
 - **THEN** the User is directed back to `ItemConfirm Page ('/item/confirm')`
 
 ### Acceptance test
 ```
-GIVEN the User is on `barcode` tab of `AddItem Page('/item/add')`
+GIVEN the User is on `expiration` tab of `AddItem Page('/item/add')`
 WHEN the User clicks `btn_done`
 THEN the User is directed back to `ItemConfirm Page ('/item/confirm')`
 ```
