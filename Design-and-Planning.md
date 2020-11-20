@@ -1,6 +1,7 @@
 # Design and Planning
-Rev. 1.0. `10/31/2020`
+Rev. 1.0. `10/31/2020`  
 Rev. 2.0. `11/14/2020`  
+Rev. 3.0. `11/20/2020`
 
 ## **Member**<br />
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
