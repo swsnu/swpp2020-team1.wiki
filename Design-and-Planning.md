@@ -43,7 +43,6 @@ The description of each model is as follows:
     * `Barcode` model is used to provide item preview in the `AddItem` page. When user successfully scans the barcode number in camera view, item information should be displayed on top preview. For the scanned `barcode_number`, corresponding `item_name`, `category` is retrieved from the `Barcode` model.
   * **Notification**
     * This model stores notifications for the users.
-    * `time` attribute refers to the notification creation time.
     * `noti_type` attribute refers to the type of notification: [comment, expiration]. `comment` notification is created when another user adds a comment to the user's article. `expiration` notification is generated when the expiration date is close to the current date.
     * `article_id` is set only when the `type` is `comment`. When the user clicks on `comment` type notification, the user is directed to `ArticleDetail` page of the specific article.
     * `item_id`is set only when the notification type is 'expiration'. When the user clicks on `expiration` type notification,  user is directed to the `Main` page with highlight on the specific item.
