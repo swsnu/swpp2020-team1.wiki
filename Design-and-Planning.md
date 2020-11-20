@@ -44,7 +44,6 @@ The description of each model is as follows:
   * **Notification**
     * This model stores notifications for the users.
     * `noti_type` attribute refers to the type of notification: [comment, expiration]. `comment` notification is created when another user adds a comment to the user's article. `expiration` notification is generated when the expiration date is close to the current date.
-    * `article_id` is set only when the `type` is `comment`. When the user clicks on `comment` type notification, the user is directed to `ArticleDetail` page of the specific article.
     * `item_id`is set only when the notification type is 'expiration'. When the user clicks on `expiration` type notification,  user is directed to the `Main` page with highlight on the specific item.
     * `is_read` attribute refers to whether the user has read the notification or not.
   * **Article**
