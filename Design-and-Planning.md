@@ -266,16 +266,17 @@ Detailed implementation plan is shown below. Estimated difficulty is represented
 | | Sign Out         |  ★  |  3 |     4  |
 
 ## **Testing Plan**<br />
-All tests will be conducted automatically with the testing frameworks specified below. This strategy will ensure more robust and safer codes along the entire project sprints.
-Unit Testing
+All tests will be conducted automatically with the testing frameworks specified below. This strategy will ensure more robust and safer codes along the entire project sprints.  
+
+**Unit Testing**  
 Every component and module needs to be unit tested before being commited. Code coverage will be kept over 90%. External components(database, JSON requests, OCR API etc.) will be mocked in the unit test.
 Frontend (React): Jest, Enzyme
 Backend (Django): Python Unit Test
 
-Functional Testing
+**Functional Testing**  
 Every API will be tested with Jest/Enzyme and Python Unit Test. We will focus on the behavior of barcode recognition API and OCR API for expiration date recognition. Also we will test the food recognition API with various kinds of food. Our models will be mocked for API tests. 
 Frontend (React): Jest, Enzyme
 Backend (Django): Python Unit Test
 
-Acceptance & Integration Testing
+**Acceptance & Integration Testing**  
 We will use Travis CI for the continuous integration.
