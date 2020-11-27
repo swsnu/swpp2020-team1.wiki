@@ -76,7 +76,7 @@ The functionality and requirement for each page are as follows:
 - Users can decrease the count of each item by clicking `btn_remove_item` button. If the count becomes zero, item becomes deleted.
 - Users can add a new item by clicking `btn_add_item` button. When user clicks `btn_add_item` button, user is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
 - Users can select items and select preference to get recipe recommendation. When user clicks `btn_select_item` button, user can select up to three items. Then the user can select preference[korean, japanese, chinese, western] to get recipe recommendation.
-- When user clicks `btn_notification` button, notification dialogue pops up.
+- When user clicks `btn_notification` button, notification dialogue pops up. Notifications are shaded as default, and becomes unshaded when the user clicks on the notification.
 4. AddItem Page ('/item/add') 
 - Users can consecutively scan the items' barcode number and expiration date through Foodify's OCR API. 
 - Initial view is `expiration_scanning` view. User can capture the item's expiration date by touching the screen on `expiration_scanning` view. Then the `barcode_scanning` view appears. When the user scans the barcode, user is automatically directed to the `expiration_scanning` view with a banner on top. Top banner displays the information[expiration date, barcode number, name] of the item added just now. User can edit the information by clicking `btn_edit`. When the user clicks `btn_edit`, editing prompt pops up. User can either click each input fields to manually edit or click `btn_rescan` to rescan the expiration date and barcode number. 
@@ -89,16 +89,12 @@ The functionality and requirement for each page are as follows:
 6. RecipeRecommendation Page ('/recipes')
 - Users can look around all the recommended recipes  based on the items in the basket.
 - If user clicks 'RecipePreview', user is directed to RecipeDetail Page ('/recipes/:id').
-- If user clicks 'btn_back', user is directed to Main Page ('/').
+- If user clicks 'btn_main', user is directed to Main Page ('/').
 7. RecipeDetail Page ('/recipes/:id')
 - Users can look at the details for the selected recipe, and see comments for the corresponding recipe.
 - If user clicks 'btn_back', user is directed to RecipeRecommendation Page ('/recipes').
 - If user clicks 'btn_add_comment', a new comment written by the user is posted to the RecipeDetail Page.
 - If user already wrote a comment, the user can edit or delete the corresponding comment by clicking the 'btn_edit' or 'btn_delete' button.
-8. Notification Page ('/notification')
-- User should be notified when the items that are going to expire soon, or when another user added a new comment on user's article.
-- If user clicks `comment` type notification, redirect to ArticleDetail page (/community/:article_id). 
-- If user clicks `expiration` type notification, redirect to Main page('/') with highlight on the item with `item_id`. 
 
 ## **Controller**<br />
 Controller design between views and models are as follows:
@@ -128,9 +124,6 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickFindPasswordButton`: Redirect to FindPassword Page ('/findpw')
 7. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
-8. FindPassword
-- `onClickMailButton(email: string)`: Send password to user's email.
-- `onClickBackButton`: Redirect to SignIn Page ('/signin')
 9. CameraView
 - `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
@@ -152,19 +145,6 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
 16. RecipeDetail
 - `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
-17. ArticleList
-- `onClickBackButton`: Redirect to Main Page ('/').
-- `onClickCreateButton`: Redirect to ArticleCreate Page ('/community/create')
-18. ArticleDetail
-- `onClickBackButton`: Redirect to Community Page ('/community').
-- `onClickEditButton`: Redirect to ArticleEdit Page ('/community/:id/edit')
-- `onClickDeleteButton`: Call backend API (DELETE /article/:article_id) to delete article.
-19. ArticleCreate
-- `onClickBackButton`: Redirect to Community Page ('/community').
-- `onClickSubmitButton`: Call backend API (POST /article) to create a new article. Redirect to Article page ('/community/:id').
-20. ArticleEdit
-- `onClickBackButton`: Redirect to Article Page ('/community/:id').
-- `onClickSubmitButton`: Call backend API (PUT /article/:article_id) to update article.
 21. NotificationList
 - `onClickBackButton`: Redirect to Main Page ('/').
 22. Notification
@@ -199,8 +179,8 @@ Detailed specifications of RESTful APIs are as following:
 We are going to make visible outcomes for each sprint. We will work on basic important features first, then move on to more advanced features.
 At Sprint 2, we mainly focus on designing the overall architecture of the service. For implementation, we set up basic skeleton code for react frontend and django backend.
 At sprint 3, login related features including sign up, sign in, find password will be implemented. Also, add item / display item features will be implemented. These features utilize external API (Barcode recognition, OCR) which will also be implemented at this sprint. At the end of Sprint 3, users will be able to complete the user stories related to the item. 
-At sprint 4, recipe recommendations and notification features will be implemented. At the end of sprint 4, most of the major features will be available.
-At sprint 5, features related to communities including article detail, article create, article edit will be implemented. Food category recognition feature is likely to be challenging so we assigned this task to this sprint.
+At sprint 4, selecting ingredients for recipe recommendation and notification features will be implemented.
+At sprint 5, recipe recommendation will be displayed properly, and user authentication service will be available.
 We will work on CSS styling through all sprints. Assignee for each task will be determined soon.
 
 Testing will be done in the same sprint in which feature is implemented. Both unit tests and integration tests are required.
@@ -209,33 +189,26 @@ Detailed implementation plan is shown below. Estimated difficulty is represented
 
 | Page | Feature                      |  Difficulty  |  Time(Hour) |      Sprint    |
 |------|------------------------------|--------------|-------------|----------------|
-| SignUp | Sign up                      |  ★  |  3 |     4  |
-| SignIn | Sign up                      |  ★  |  3 |     4  |
-| FindPassword | Find password                    |  ★  |  3 |     4  |
+| SignUp | Sign up                      |  ★  |  3 |     5  |
+| SignIn | Sign up                      |  ★  |  3 |     5  |
 | ItemConfirm | Manually add item                    |  ★  |  5 |     3  |
 | AddItem | Connect camera                    |  ★★|  10 |     3  |
 |  | Recognize barcode                   |  ★★  |  10 |     3  |
 | | Recognize expiration date                 |  ★★★  |  15 |     3  |
-|  | Recognize food type                    |  ★★★  |  20 |     5  |
 | Main(ItemContainer) | Display added items    |  ★★  |  10 |     3  |
 |  | Modify quantity of an item      |  ★★  |  5 |    3  |
 | Main | Change container of an item |  ★★  |  5 |     4  |
-|  | Drag and drop items to the basket  |  ★★★  |  10 |     4  |
+|  | Select items for recipe recommendation  |  ★★  |  10 |     4  |
 | Preference | Select preferences   |  ★  |  3 |     4  |
-|  Recipe Recommendation | Get search result from user inputs |  ★★★  |  15 |   4  |
-|  | Display search result                    |  ★★ |  10 |     4  |
-|  | Recommend popular recipes for empty search result case   |  ★★  |  5 |     4  |
-| RecipeDetail | Display recipe detail      |  ★★  |  10 |     4  |
-|  | Add/Show comments  |  ★  |  5 |     4  |
-| Community | Show article list            |  ★  |  5 |     5  |
-| Article | Show article details              |  ★ |  5 |     5  |
-|  | Add/Show comments              |  ★  |  5 |     5  |
-| ArticleCreate | Create article           |  ★  |  3 |     5  |
-| ArticleEdit | Edit article            |  ★  |  3 |     5  |
+|  Recipe Recommendation | Get search result from user inputs |  ★★  |  15 |   5  |
+|  | Display search result                    |  ★★ |  10 |     5  |
+|  | Recommend popular recipes for empty search result case   |  ★★  |  5 |     5  |
+| RecipeDetail | Display recipe detail      |  ★★  |  10 |     5  |
+|  | Add/Show comments  |  ★  |  5 |     5  |
 | Notification | Generate notification        |  ★★  |  10 |     4  |
 | | Display notification         |  ★★  |  5 |     4  |
 | Common | CSS         |  ★  |  20 |     All  |
-| | Sign Out         |  ★  |  3 |     4  |
+| | Sign Out         |  ★  |  3 |     5  |
 
 ## **Testing Plan**<br />
 All tests will be conducted automatically with the testing frameworks specified below. This strategy will ensure more robust and safer codes along the entire project sprints.  
