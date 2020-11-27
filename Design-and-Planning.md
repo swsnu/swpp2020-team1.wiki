@@ -107,13 +107,14 @@ Tables below are the frontend components. The attributes and the methods of each
 ## **Frontend Algorithms**<br />
 Algorithms required for implementation are written below, based on their component.
 1. Main
-- `onClickNotificationButton()`: Redirect  to Notification Page ('/notification')
-- `onClickCommunityButton()`: Redirect to  Community Page ('/community')
+- `onClickNotificationButton()`: Show notification dialogue
+- `onClickSelectItem()`: Select item to search for recipe
 2. ItemContainer
 - `onClickAddItemButton()`:  User is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
-3. Basket
-- `onItemDropped()`: Add item to the internal state of Basket. Specifically, `category_id` of each item should be stored to utilize in recipe recommendation.
-- `onClickFindRecipeButton()`: Redirect to Preference Page ('/preference)
+<<
+3. 
+@형석: SelectItem 관련
+>>
 4. Item
 - `onClickDeleteButton()`: Call backend API (DELETE /item/count/:itemcount_id) 
 5. SignUp
@@ -135,10 +136,6 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickAddItemButton`: User can manually add an item 
 - `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
 - `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
-12. Preference
-- `onClickPreferenceTypeButton`: For each preference types(ex. vegan type / cuisine type / allergy type), store the user-selected options as states.
-13. PreferenceSelect
-- `onClickDoneButton(preferences: string)`: Call backend API (GET /pref/p1_type+p2_type+p3_type) to get recipe_id s of given preferences.
 14. RecipeList
 - `onClickBackButton`: Redirect to Main Page ('/').
 15. RecipePreview
@@ -149,14 +146,10 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickBackButton`: Redirect to Main Page ('/').
 22. Notification
 - `onClickNotification`: If `type` of returned Notification object is `comment`, redirect to ArticleDetail page (/community/:article_id). If `type` of returned Notification object is `expiration`, redirect to Main page('/') with highlight on the item with `item_id`. Call backend API(PUT /noti/:noti_id) to set `is_read` of the clicked notification object as `true`.
-23. CommentList
-- `onClickAddCommentButton`: Call backend API(POST /article/:article_id/comment) to create new comment on specific article.
-24. Comment
-- `onClickEditButton`: Call backend API (PUT /article/comment/:comment_id) to update the content of specific comment.
-- `onClickDeleteButton`: Call backend API(DELETE /article/comment/:comment_id) to delete the specific comment.
 
 ## **Frontend Relations**<br />
 Relations between components listed above are as follows:
+<<형석아 여기야>>
 
 ## **Backend Design**<br />
 In the backend design, we use models which have been discussed in the MVC architecture sections.
