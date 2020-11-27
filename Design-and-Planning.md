@@ -70,62 +70,35 @@ The functionality and requirement for each page are as follows:
 2. SignIn Page ('/signin')
 - A valid user can sign in with correct [email, password] as inputs
 - User can sign up by clicking on `sign_up` button
-- User can find password by clicking on `find_password` button
-3. FindPassword Page ('/findpw')
-- User can find password by entering valid [email] as inputs
-4. Main Page ('/')
-- Users can check the contents of their freezer, fridge, shelf on the main page.
-- If user clicks `btn_add_item` button, user is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
-- Users can check the information(expiration date etc.) of each item by clicking the item icon.
-- If user clicks `btn_delete` button, user can delete item.
-- Users can drag and drop the items to the `item_basket` to get recipe recommendations.
-- If user clicks `btn_find_recipe` button, user is directed to Preference Page ('/preference)
-- If user clicks `btn_notification` button, user is directed to Notification Page ('/notification')
-- If user clicks `btn_community` button, user is directed to Community Page ('/community')
-5. AddItem Page ('/item/add') 
+3. Main Page ('/')
+- Users can check the contents of their freezer, fridge, shelf on the Main page.
+- Users can click each item to check its information(name, count, expiration date).
+- Users can decrease the count of each item by clicking `btn_remove_item` button. If the count becomes zero, item becomes deleted.
+- Users can add a new item by clicking `btn_add_item` button. When user clicks `btn_add_item` button, user is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
+- Users can select items and select preference to get recipe recommendation. When user clicks `btn_select_item` button, user can select up to three items. Then the user can select preference[korean, japanese, chinese, western] to get recipe recommendation.
+- When user clicks `btn_notification` button, notification dialogue pops up.
+4. AddItem Page ('/item/add') 
 - Users can consecutively scan the items' barcode number and expiration date through Foodify's OCR API. 
 - If user clicks `btn_manual_mode` button, user is directed to ItemConfirm Page ('/item/confirm)
 - If the user clicks `btn_retake` button to scan either the barcode number or expiration date again.
 - If the user clicks `btn_edit` button to edit either the barcode number or expiration date.
 - If the user clicks `btn_expiration_date_skip` button if the item doesn't have an expiration date.
 - If user clicks `btn_done`, user is directed to ItemConfirm Page ('/item/confirm)
-6. ItemConfirm Page ('/item/confirm')
+5. ItemConfirm Page ('/item/confirm')
 - Users can view, confirm, and edit the list of items they added.
 - If user clicks `btn_webcam_mode` button, user is directed to AddItem Page ('/item/add) 
 - Users can manually add an item by entering [name, barcode, expiration date] as input and clicking the `btn_add_item` button.
 - If user clicks `btn_confirm` button, user is directed to Main Page ('/')
-7. Preference Page ('/preference')
-- Users can choose the preference to get a customized recommendation from Foodify.
-- If the user clicks 'btn_preference_type' for each categories, Foodify collects the preference and recommends recipes at RecipeRecommendation page ('/recipes').
-- If the user clicks 'btn_done', user is directed to RecipeRecommendation page ('/recipes').
-8. RecipeRecommendation Page ('/recipes')
+6. RecipeRecommendation Page ('/recipes')
 - Users can look around all the recommended recipes  based on the items in the basket.
 - If user clicks 'RecipePreview', user is directed to RecipeDetail Page ('/recipes/:id').
 - If user clicks 'btn_back', user is directed to Main Page ('/').
-9. RecipeDetail Page ('/recipes/:id')
+7. RecipeDetail Page ('/recipes/:id')
 - Users can look at the details for the selected recipe, and see comments for the corresponding recipe.
 - If user clicks 'btn_back', user is directed to RecipeRecommendation Page ('/recipes').
 - If user clicks 'btn_add_comment', a new comment written by the user is posted to the RecipeDetail Page.
 - If user already wrote a comment, the user can edit or delete the corresponding comment by clicking the 'btn_edit' or 'btn_delete' button.
-10. Community Page ('/community')
-- Users can look around all the articles written by other users in the community page. 
-- If user clicks the title of the article, user is directed to Article Page('/community/:id')
-- If user clicks 'btn_back', user is directed to Main Page('/').
-- If user clicks `btn_create`, user is directed to ArticleCreate Page ('/community/create').
-11. ArticleDetail Page ('/community/:id')
-- Users can read a detailed description of the article and comments from others, and write a new comment. 
-- If user clicks 'btn_add_comment', a new comment written by the user is posted to the article.
-- If user already wrote a comment, the user can edit or delete the corresponding comment by clicking the 'btn_edit' or 'btn_delete' button.
-- If user clicks 'btn_back', user is directed to Community Page ('/community').
-- If user writes the article and clicks 'btn_edit', user is directed to ArticleEdit Page ('/community/:id/edit').
-- If user writes the article and clicks 'btn_delete', the corresponding article is deleted and user is directed to Community Page ('/community').
-12. ArticleCreate Page ('/community/create')
-- Users can write a new article and post it to the community.
-- If user clicks 'btn_submit', new article is posted to the community and user is directed to Article page ('/community/:id').
-13. ArticleEdit Page ('/community/:id/edit')
-- Users can edit the article and repost it to the community.
-- If user clicks 'btn_submit', new article is posted to the community and user is directed to Article page ('/community/:id').
-14. Notification Page ('/notification')
+8. Notification Page ('/notification')
 - User should be notified when the items that are going to expire soon, or when another user added a new comment on user's article.
 - If user clicks `comment` type notification, redirect to ArticleDetail page (/community/:article_id). 
 - If user clicks `expiration` type notification, redirect to Main page('/') with highlight on the item with `item_id`. 
