@@ -1,7 +1,8 @@
 # Design and Planning
-Rev. 1.0. `10/31/2020`  
-Rev. 2.0. `11/14/2020`  
-Rev. 3.0. `11/20/2020`
+Rev. [1.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/b44634f577af4df32e21929c31121f738994e0e7) `10/31/2020`  
+Rev. [2.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/0fd3e2b9971f3e84e6e8d09f2253ccd708469d9a) `11/14/2020`  
+Rev. [3.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/ce3ac548dca6c944133f3cfb75191c5d67213205) `11/20/2020`  
+Rev. 4.0 `11/27/2020`
 
 ## **Member**<br />
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
@@ -43,17 +44,18 @@ The description of each model is as follows:
     * This model stores the mapping between [barcode_number] and [item_name, category_id] of the item.
     * `Barcode` model is used to provide item preview in the `AddItem` page. When user successfully scans the barcode number in camera view, item information should be displayed on top preview. For the scanned `barcode_number`, corresponding `item_name`, `category` is retrieved from the `Barcode` model.
   * **Notification**
-    * This model stores notifications for the users.
-    * `noti_type` attribute refers to the type of notification: [comment, expiration]. `comment` notification is created when another user adds a comment to the user's article. `expiration` notification is generated when the expiration date is close to the current date.
-    * `item_count_id`is set only when the notification type is 'expiration'. When the user clicks on `expiration` type notification,  user is directed to the `Main` page with highlight on the specific item.
+    * This model stores notification related information[noti_type, is_read] of each item for the users.
+    * `item_count_id` refers to the id of item_count(a specific item with a specific expiration date). Note that we distinguish "Item" and "ItemCount".
+    * `expire_date` refers to the expiration date of the specific item.
+    * `noti_type` attribute refers to the type of notification: [expire, buy_item]. 
+    * `expire` type notification pops up when the item is about to expire within 3 days. When the user clicks `expire` type notification, the user is redirected to `RecipeDetail` page.
+    * `buy_item` type notification pops up when there are only one item left. When the user clicks `buy_item` type notification, the user is redirected to a commercial website link to buy the item.
     * `is_read` attribute refers to whether the user has read the notification or not.
-  * **Article**
-    * This model stores the information[author_id, title, content, date] for each article posted in the community.
-  * **ArticleComment**
-    * This model stores the information[author_id, article_id, content, date] for each comment of an article.
   * **Recipe**
-    * This model stores the information[title, description, video_url, rating_sum, rating_count] for each recipe.
+    * This model stores the information[title, description, video_url, rating_sum, rating_count, rating_users, ingredients] for each recipe.
     * `rating_sum` attribute refers to the total sum of the user ratings of a recipe, and `rating_count` indicates the number of users who rated the recipe. These two attributes are used to calculate average ratings to be displayed in `RecipeDetail` page.
+    * `rating_users` attribute refers to the users who rated this recipe.
+    * `ingredients` attribute refers to the ingredients used in this recipe.
   * **RecipeComment**
     * This model stores the information[author_id, recipe_id, content, date] for each comment of a recipe.
 
