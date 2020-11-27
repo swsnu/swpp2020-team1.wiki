@@ -129,9 +129,8 @@ onClickRecipeButton
 7. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
 8. AddItem
-- `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
-- `onClickDoneButton`: Redirect to ItemConfirm Page ('/item/confirm)
+- `onClickMoveToConfirmButton`: Redirect to ItemConfirm Page ('/item/confirm)
 9. EditItem
 - `onConfirmEdit`: User can confirm edit
 - `onCancelEdit`: User can cancel edit
@@ -145,10 +144,8 @@ onClickRecipeButton
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
 16. RecipeDetail
 - `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
-21. NotificationList
-- `onClickBackButton`: Redirect to Main Page ('/').
-22. Notification
-- `onClickNotification`: If `type` of returned Notification object is `comment`, redirect to ArticleDetail page (/community/:article_id). If `type` of returned Notification object is `expiration`, redirect to Main page('/') with highlight on the item with `item_id`. Call backend API(PUT /noti/:noti_id) to set `is_read` of the clicked notification object as `true`.
+17. Notification
+- `onReadNotification`: Mark notification as read(Unshade the notification)
 
 ## **Frontend Relations**<br />
 Relations between components listed above are as follows:
@@ -163,13 +160,10 @@ Detailed specifications of RESTful APIs are as following:
 * User: {email: string, password: string, nickname: string}
 * Item: {user_id: integer, barcode_num: integer, name: string, category_id: integer}
 * ItemCount: {item_id: integer, container: string, expiration_date: string, count: integer}
-* Recipe: {title: string, description: string, video_url: string, rating_sum: integer, rating_count: integer}
-* Preference: {recipe_id: integer, vegan_type: string, cuisine_type: string, allergic_type: string}
+* Recipe: {title: string, description: string, video_url: string, rating_sum: integer, rating_count: integer, rating_users: integer list, ingredients: integer list}
 * RecipeComment: {author_id: integer, recipe_id: integer, content: string, date: string}
-* Article: {author_id: integer, title: string, content: string, date: string}
-* ArticleComment: {author_id: integer, article_id: integer, content: string, date: string}
 * BarcodeInfo: {barcode_num: integer, item_name: string, category: string}
-* Notification: {user_id: integer, date: string, type: string, article_id: integer, item_id: integer, is_read: boolean}
+* Notification: {user_id: integer, expire_date: date, noti_type: string, user_id: interger, item_count_id: integer, is_read: boolean}
 
 ## **Implementation Plan**<br />
 We are going to make visible outcomes for each sprint. We will work on basic important features first, then move on to more advanced features.
