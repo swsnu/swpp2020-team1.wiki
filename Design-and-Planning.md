@@ -79,11 +79,8 @@ The functionality and requirement for each page are as follows:
 - When user clicks `btn_notification` button, notification dialogue pops up.
 4. AddItem Page ('/item/add') 
 - Users can consecutively scan the items' barcode number and expiration date through Foodify's OCR API. 
-- If user clicks `btn_manual_mode` button, user is directed to ItemConfirm Page ('/item/confirm)
-- If the user clicks `btn_retake` button to scan either the barcode number or expiration date again.
-- If the user clicks `btn_edit` button to edit either the barcode number or expiration date.
-- If the user clicks `btn_expiration_date_skip` button if the item doesn't have an expiration date.
-- If user clicks `btn_done`, user is directed to ItemConfirm Page ('/item/confirm)
+- Initial view is `expiration_scanning` view. User can capture the item's expiration date by touching the screen on `expiration_scanning` view. Then the `barcode_scanning` view appears. When the user scans the barcode, user is automatically directed to the `expiration_scanning` view with a banner on top. Top banner displays the information[expiration date, barcode number, name] of the item added just now. User can edit the information by clicking `btn_edit`. When the user clicks `btn_edit`, editing prompt pops up. User can either click each input fields to manually edit or click `btn_rescan` to rescan the expiration date and barcode number. 
+- When user clicks `btn_done`, user is directed to ItemConfirm Page ('/item/confirm)
 5. ItemConfirm Page ('/item/confirm')
 - Users can view, confirm, and edit the list of items they added.
 - If user clicks `btn_webcam_mode` button, user is directed to AddItem Page ('/item/add) 
