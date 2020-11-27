@@ -107,45 +107,48 @@ Tables below are the frontend components. The attributes and the methods of each
 ## **Frontend Algorithms**<br />
 Algorithms required for implementation are written below, based on their component.
 1. Main
-- `onClickNotificationButton()`: Show notification dialogue
-- `onClickItemSelectButton()`: Enable item select mode.
+- `onClickNotiIcon()`: Show Notification tab.
+- `isUnreadNotiExists()`: Check the existence of unread notifications.
+- `buildNotificationInfo()`: Build concrete notification information with values from server.
+- `getAndBuildNotification()`: Get notification information from server and build concrete information.
+- `onReadNotification()`: Set notification with given id as read.
+- `onClickItemSelectButton()`: Switch between normal, select, and preference mode.
+- `onClickRecipeButton()`: Go to recipe recommendation with selected items and the preference.
+- `onClickSelectItem()`: Select item with given id.
+- `onClickSelectPreference()`: Select preference with given cuisine type.
 2. ItemContainer
-- `onClickSelectItem()`: 
-- `getAndBuildNotification()`: 
-- `onClickAddItemButton()`:  User is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).  
-3. 
-@형석: SelectItem 관련
-onClickSelectPreference  
-onClickRecipeButton  
-~  
-4. Item
-- `onClickDeleteButton()`: Call backend API (DELETE /item/count/:itemcount_id) 
-5. SignUp
+- `onClickAddItemButton()`: User is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
+- `onRemoveItem()`: Reduce count of the item in the container.
+3. SignUp
 - `onClickSubmitButton(email: string, password: string, nickname: string)`: Call backend API(POST /signup) to create new user with [email, password, nickname]. If signup is successful, redirect to the SignIn Page('/signin').
-6. SignIn
+4. SignIn
 - `onClickSignInButton(email: string, password: string)`: Call backend API(POST /signin) to sign in with [email, password]. If the user provided a valid [email, password], redirect to Main Page ('/').
 - `onClickSignUpButton`: Redirect to SignUp Page ('/signup')
 - `onClickFindPasswordButton`: Redirect to FindPassword Page ('/findpw')
-7. SignOut
+5. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
-8. AddItem
+9. CameraView
+- `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
-- `onClickMoveToConfirmButton`: Redirect to ItemConfirm Page ('/item/confirm)
-9. EditItem
-- `onConfirmEdit`: User can confirm edit
-- `onCancelEdit`: User can cancel edit
-10. ItemConfirm
-- `onClickAddItemButton`: User can manually add an item 
+- `onClickDoneButton`: Redirect to ItemConfirm Page ('/item/confirm)
+10. CameraPreview
+- `onClickRetakeButton`: User scan either the barcode number or expiration date again.
+- `onClickEditButton`: User can edit either the barcode number or expiration date.
+11. ItemConfirm
+- `onClickEditItemButton`: User can manually edit an item already added.
+- `onCancelEditButton`: Cancel editing item.
+- `onClickAddItemButton`: User can manually add an item.
 - `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
 - `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
-14. RecipeList
+14. RecipeRecommend
 - `onClickBackButton`: Redirect to Main Page ('/').
-15. RecipePreview
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
 16. RecipeDetail
 - `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
-17. Notification
-- `onReadNotification`: Mark notification as read(Unshade the notification)
+- `onAddComment`: Add comment to the recipe.
+- `onEditComment`: Edit comment of the recipe.
+- `onDeleteComment`: Delete comment of the recipe.
+- `onRateRecipe`: Add rating of the recipe.
 
 ## **Frontend Relations**<br />
 Relations between components listed above are as follows:
