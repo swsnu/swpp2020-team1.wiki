@@ -108,13 +108,16 @@ Tables below are the frontend components. The attributes and the methods of each
 Algorithms required for implementation are written below, based on their component.
 1. Main
 - `onClickNotificationButton()`: Show notification dialogue
-- `onClickSelectItem()`: Select item to search for recipe
+- `onClickItemSelectButton()`: Enable item select mode.
 2. ItemContainer
-- `onClickAddItemButton()`:  User is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).
-<<
+- `onClickSelectItem()`: 
+- `getAndBuildNotification()`: 
+- `onClickAddItemButton()`:  User is asked to allow camera access. If user allows camera access, user is directed to AddItem Page ('/item/add).  
 3. 
 @형석: SelectItem 관련
->>
+onClickSelectPreference  
+onClickRecipeButton  
+~  
 4. Item
 - `onClickDeleteButton()`: Call backend API (DELETE /item/count/:itemcount_id) 
 5. SignUp
@@ -125,14 +128,14 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickFindPasswordButton`: Redirect to FindPassword Page ('/findpw')
 7. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
-9. CameraView
+8. AddItem
 - `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
 - `onClickDoneButton`: Redirect to ItemConfirm Page ('/item/confirm)
-10. CameraPreview
-- `onClickRetakeButton`: User scan either the barcode number or expiration date again
-- `onClickEditButton`: User can edit either the barcode number or expiration date.
-11. ItemConfirm
+9. EditItem
+- `onConfirmEdit`: User can confirm edit
+- `onCancelEdit`: User can cancel edit
+10. ItemConfirm
 - `onClickAddItemButton`: User can manually add an item 
 - `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
 - `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
@@ -149,7 +152,7 @@ Algorithms required for implementation are written below, based on their compone
 
 ## **Frontend Relations**<br />
 Relations between components listed above are as follows:
-<<형석아 여기야>>
+형석아 이미지삽입해줘
 
 ## **Backend Design**<br />
 In the backend design, we use models which have been discussed in the MVC architecture sections.
