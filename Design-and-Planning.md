@@ -61,7 +61,7 @@ The description of each model is as follows:
 
 ## **View**<br />
 User interface for our view design is as follows:
-![UI Specification](https://user-images.githubusercontent.com/44860976/97774480-757ded80-1b9b-11eb-999e-95547b16d3e6.png)
+![UI Specification](https://user-images.githubusercontent.com/44860976/100474425-e88b6d00-3123-11eb-81e6-bb7f4399e15b.jpg)
 
 The functionality and requirement for each page are as follows:
 1. SignUp Page ('/signup')
@@ -102,7 +102,7 @@ Controller design between views and models are as follows:
 
 ## **Frontend Components**<br />
 Tables below are the frontend components. The attributes and the methods of each component are listed in each box.
-![frontend_components](https://user-images.githubusercontent.com/44860976/97774460-4a939980-1b9b-11eb-8bd5-90b289d18e92.jpg)
+![frontend_components](https://user-images.githubusercontent.com/44860976/100474478-0c4eb300-3124-11eb-9e33-78cb6b1e9d9a.jpg)
 
 ## **Frontend Algorithms**<br />
 Algorithms required for implementation are written below, based on their component.
@@ -127,23 +127,23 @@ Algorithms required for implementation are written below, based on their compone
 - `onClickFindPasswordButton`: Redirect to FindPassword Page ('/findpw')
 5. SignOut
 - `onClickSignOutButton`: Sign out user and redirect to SignIn Page ('/signin')
-9. CameraView
+6. CameraView
 - `onClickManualModeButton`: Redirect to ItemConfirm Page ('/item/confirm)
 - `onClickExpirationDateSkipButton`: Skip expiration date scanning view. Users are automatically directed to the barcode scanning view. 
 - `onClickDoneButton`: Redirect to ItemConfirm Page ('/item/confirm)
-10. CameraPreview
+7. CameraPreview
 - `onClickRetakeButton`: User scan either the barcode number or expiration date again.
 - `onClickEditButton`: User can edit either the barcode number or expiration date.
-11. ItemConfirm
+8. ItemConfirm
 - `onClickEditItemButton`: User can manually edit an item already added.
 - `onCancelEditButton`: Cancel editing item.
 - `onClickAddItemButton`: User can manually add an item.
 - `onClickWebcamModeButton`: Redirect to AddItem Page ('/item/add') 
 - `onClickConfirmButton`: Call backend API (POST /item) and redirect to Main Page ('/')
-14. RecipeRecommend
+9. RecipeRecommend
 - `onClickBackButton`: Redirect to Main Page ('/').
 - `onClickRecipePreview`: Redirect to RecipeDetail Page ('/recipes/:id').
-16. RecipeDetail
+10. RecipeDetail
 - `onClickBackButton`: Redirect to RecipeList Page ('/recipes').
 - `onAddComment`: Add comment to the recipe.
 - `onEditComment`: Edit comment of the recipe.
@@ -152,7 +152,7 @@ Algorithms required for implementation are written below, based on their compone
 
 ## **Frontend Relations**<br />
 Relations between components listed above are as follows:
-형석아 이미지삽입해줘
+![frontend_relations](https://user-images.githubusercontent.com/44860976/100474548-36a07080-3124-11eb-90da-1d79ff3c7f12.jpg)
 
 ## **Backend Design**<br />
 In the backend design, we use models which have been discussed in the MVC architecture sections.
