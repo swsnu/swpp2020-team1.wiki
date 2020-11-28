@@ -1,7 +1,7 @@
 # Requirements and Specification
 Rev. 1.0. `10/17/2020`  
 Rev. 1.1. `10/31/2020`  
-Rev. 1.2. `11/14/2020`
+Rev. 1.2. `11/14/2020`  
 Rev. 1.3. `11/28/2020`
 
 ## Project Abstract<br />
