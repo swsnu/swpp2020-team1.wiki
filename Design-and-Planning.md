@@ -3,7 +3,7 @@ Rev. [1.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/b44
 Rev. [2.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/0fd3e2b9971f3e84e6e8d09f2253ccd708469d9a) `11/14/2020`  
 Rev. [3.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/ce3ac548dca6c944133f3cfb75191c5d67213205) `11/20/2020`  
 Rev. [4.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/2b8cad762b0f77083ff20c6ca88425a6691dd30b) `11/27/2020`
-Rev. 5.0 `12/11/2020`
+Rev. [5.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/ecccac8c78d1f722ce50e93a097d3aeb25145916) `12/11/2020`
 
 ## **Member**<br />
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
