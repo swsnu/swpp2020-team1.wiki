@@ -3,6 +3,7 @@ Rev. 1.0. `10/17/2020`
 Rev. 1.1. `10/31/2020`  
 Rev. 1.2. `11/14/2020`  
 Rev. 1.3. `11/28/2020`
+Rev. 1.4. `12/11/2020`
 
 ## Project Abstract<br />
 **Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
@@ -89,31 +90,6 @@ AND `create-account-button` should be  disabled and the text "email already exis
 ```
 WHEN email or password input field is empty
 THEN `create-account-button` should be  disabled
-```
-
-## Find Password
-### Meta specs
-|        Index                             |                                                                        Content                                                                       |
-|---------------------------------|:---------------------------------------------------------------------------------------------------------------|
-| FeatureName                        |User wants to find out the password.| 
-| Actors                                   |User who is a member of the service| 
-| Precondition                         | User is member of service, User is in `find-password-page`|
-
-### Scenario
-- **GIVEN** the User is on `FindPassword Page('/findpw')`
-- **WHEN** the User enters valid email
-- **THEN** the password is sent to the user's email
-  - **AND** alert message "Your password is sent to your mail" pops up
-  - **AND** the User is directed to `SignIn Page('/signin')`.
-
-### Acceptance test
-```
-GIVEN the User is in `FindPassword Page('/findpw')`
-AND user with email "a@a.com" and password "pw1" exists
-WHEN user enters "a@a.com" in email input field and clicks `find-button`
-THEN an email with content "Foodify: Your password is pw1" is sent to a@a.com
-AND alert message "Your password is sent to your mail" pops up
-AND the User is directed to `SignIn Page('/signin')`.
 ```
 
 ### Exception Test
