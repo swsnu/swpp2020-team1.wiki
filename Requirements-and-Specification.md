@@ -1,9 +1,9 @@
 # Requirements and Specification
-Rev. 1.0. `10/17/2020`  
-Rev. 1.1. `10/31/2020`  
-Rev. 1.2. `11/14/2020`  
-Rev. 1.3. `11/28/2020`  
-Rev. 1.4. `12/11/2020`
+Rev. [1.0.] `10/17/2020`  
+Rev. [2.0.](https://github.com/swsnu/swpp2020-team1/wiki/Requirements-and-Specification/a89916cf7f53c3f6704bb1746eedd0a394c625e7) `10/31/2020`  
+Rev. [3.0.](https://github.com/swsnu/swpp2020-team1/wiki/Requirements-and-Specification/8507df2838eabe298abffa6af2bc1fe2786ea966) `11/14/2020`  
+Rev. [4.0.](https://github.com/swsnu/swpp2020-team1/wiki/Requirements-and-Specification/f3ee80bab6e29499493762aa5a4f54f26fa7e509) `11/28/2020`  
+Rev. [5.0.](https://github.com/swsnu/swpp2020-team1/wiki/Requirements-and-Specification/3abeb1aa4a00e24e7bee8401d6c379d223b7ed50) `12/11/2020`
 
 ## Project Abstract<br />
 **Foodify** is an all-in-one refrigerator management service. **Foodify** tracks the ingredients inside user's freezer, fridge, shelf and sends notification before the expire date. **Foodify** recommends recipes based on user's ingredients and preferences. **Foodify** provides an open community for the users. Users can easily follow the video & instructions on each recipe page, share their own recipe, comment on other's recipe.
