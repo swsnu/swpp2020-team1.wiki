@@ -2,7 +2,8 @@
 Rev. [1.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/b44634f577af4df32e21929c31121f738994e0e7) `10/31/2020`  
 Rev. [2.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/0fd3e2b9971f3e84e6e8d09f2253ccd708469d9a) `11/14/2020`  
 Rev. [3.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/ce3ac548dca6c944133f3cfb75191c5d67213205) `11/20/2020`  
-Rev. 4.0 `11/27/2020`
+Rev. [4.0.](https://github.com/swsnu/swpp2020-team1/wiki/Design-and-Planning/2b8cad762b0f77083ff20c6ca88425a6691dd30b) `11/27/2020`
+Rev. 5.0 `12/11/2020`
 
 ## **Member**<br />
 Choi Jung In, Lee Jae Seok, So Hyeong Seok, Yang Ki Chang
@@ -30,7 +31,7 @@ The description of each model is as follows:
     * This model stores basic information[user_id, barcode_num, name, category_id] of each item.
     * `user_id` attribute is the foreign key from User model
     * `barcode_num` attribute is the foreign key from `Barcode` model. If barcode number is not available, its value is set to -1.
-    * `name` attribute refers to item name. Default value is automatically set by `BarcodeInfo` model through `barcode_name`. User can change `name` to customize.
+    * `name` attribute refers to item name. Default value is automatically set by `Barcode` model through `barcode_name`. User can change `name` to customize.
     * `container` attribute refers to container of the item. It can be one of [fridge, freezer, shelf].
     * `category_id` attribute is the foreign key from `Category` model.
   * **ItemCount**
@@ -165,15 +166,15 @@ Detailed specifications of RESTful APIs are as following:
 * ItemCount: {item_id: integer, container: string, expiration_date: string, count: integer}
 * Recipe: {title: string, description: string, video_url: string, rating_sum: integer, rating_count: integer, rating_users: integer list, ingredients: integer list}
 * RecipeComment: {author_id: integer, recipe_id: integer, content: string, date: string}
-* BarcodeInfo: {barcode_num: integer, item_name: string, category: string}
+* Barcode: {barcode_num: integer, item_name: string, category: string}
 * Notification: {user_id: integer, expire_date: date, noti_type: string, user_id: interger, item_count_id: integer, is_read: boolean}
 
 ## **Implementation Plan**<br />
 We are going to make visible outcomes for each sprint. We will work on basic important features first, then move on to more advanced features.
 At Sprint 2, we mainly focus on designing the overall architecture of the service. For implementation, we set up basic skeleton code for react frontend and django backend.
-At sprint 3, login related features including sign up, sign in, find password will be implemented. Also, add item / display item features will be implemented. These features utilize external API (Barcode recognition, OCR) which will also be implemented at this sprint. At the end of Sprint 3, users will be able to complete the user stories related to the item. 
+At sprint 3, add item / display item features will be implemented. These features utilize external API (Barcode recognition, OCR) which will also be implemented at this sprint. At the end of Sprint 3, users will be able to complete the user stories related to the item. 
 At sprint 4, selecting ingredients for recipe recommendation and notification features will be implemented.
-At sprint 5, recipe recommendation will be displayed properly, and user authentication service will be available.
+At sprint 5, login related features including sign up, sign in will be implemented. Also, recipe recommendation will be displayed properly, and user authentication service will be available.
 We will work on CSS styling through all sprints. Assignee for each task will be determined soon.
 
 Testing will be done in the same sprint in which feature is implemented. Both unit tests and integration tests are required.
