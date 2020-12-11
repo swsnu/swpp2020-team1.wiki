@@ -559,7 +559,7 @@ WHEN the User clicks `expire` type notification "우유의 유통기한이 12월
 THEN the User should be redirected to `RecipeRecommendation page('/recipes')` with results containing 우유. 
 
 GIVEN the User is in `Notification Tab`
-WHEN the User clicks `expire` type notification "우유를 활용한 레시피를 알아보세요!"
+WHEN the User clicks `recipe` type notification "우유를 활용한 레시피를 알아보세요!"
 THEN the User should be redirected to `RecipeRecommendation page('/recipes')` with results containing 우유. 
 ```
 
