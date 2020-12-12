@@ -564,5 +564,5 @@ THEN the User should be redirected to `RecipeRecommendation page('/recipes')` wi
 ```
 
 ## User Interface Requirements
-![UI Specification](https://github.com/swsnu/swpp2020-team1/blob/master/image/UI%20Specification.png)
+![UI Specification_revised](https://user-images.githubusercontent.com/44860976/101979755-2b604f80-3ca3-11eb-912d-2b7def3c87ad.png)
 > For further information, please check the figma link: https://www.figma.com/file/nHGIzFuzR48pIXG319arD5/Foodify?node-id=0%3A1
